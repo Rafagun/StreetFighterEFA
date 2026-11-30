@@ -6,6 +6,7 @@ import basededatos.BDDConnection;
 import controladores.LoginControlador;
 import controladores.MenuControlador;
 import controladores.RegistroControlador;
+import controladores.SeleccionControlador;
 import vista.VentanaPrincipal;
 
 public class PrincipalApp {
@@ -17,7 +18,8 @@ public class PrincipalApp {
 			frame.setVisible(true);
 			LoginControlador loginControlador = new LoginControlador(frame);
 			RegistroControlador registroControlador = new RegistroControlador(frame);
-			MenuControlador menuControlador = new MenuControlador(frame);
+			SeleccionControlador seleccionControlador = new SeleccionControlador(frame);
+			MenuControlador menuControlador = new MenuControlador(frame, seleccionControlador);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

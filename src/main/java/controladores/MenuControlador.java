@@ -11,47 +11,48 @@ import vista.VentanaPrincipal;
 
 public class MenuControlador implements ActionListener {
 
-
 	private MenuPanel menuPanel;
 	private VentanaPrincipal ventana;
 	private BDDConnection conexion;
+	private SeleccionControlador seleccionControlador;
 
-	public MenuControlador(VentanaPrincipal ventana) throws Exception {
+	public MenuControlador(VentanaPrincipal ventana, SeleccionControlador seleccionControlador) throws Exception {
 		this.conexion = BDDConnection.getInstance();
 		this.ventana = ventana;
 		this.menuPanel = ventana.getMenuPanel();
-
+		this.seleccionControlador = seleccionControlador;
 		this.menuPanel.getBtnAyuda().addActionListener(this);
 		this.menuPanel.getBtnEnfrentamiento().addActionListener(this);
 		this.menuPanel.getBtnHistoria().addActionListener(this);
 		this.menuPanel.getBtnPersonajes().addActionListener(this);
 
-		
 	}
 
 	public void actionPerformed(ActionEvent e) {
-		
-		if(e.getSource() == this.menuPanel.getBtnAyuda()) {
-			this.ventana.cambiarPantalla("AYUDA"); //Está sin hacer el panel
+
+		if (e.getSource() == this.menuPanel.getBtnAyuda()) {
+			this.ventana.cambiarPantalla("AYUDA"); // Está sin hacer el panel
 		}
-		
-		if(e.getSource()== this.menuPanel.getBtnEnfrentamiento()) {
-	
+
+		if (e.getSource() == this.menuPanel.getBtnEnfrentamiento()) {
+
 			Usuario usuario = this.ventana.getUsuario();
 			Partida partida = new Partida(usuario, false, this.conexion.obtenerLuchadores());
 			this.ventana.setPartida(partida);
+			this.seleccionControlador.prepararSeleccion();
 			this.ventana.cambiarPantalla("SELECCION");
 		}
-		
-		if(e.getSource()== this.menuPanel.getBtnHistoria()) {
+
+		if (e.getSource() == this.menuPanel.getBtnHistoria()) {
 			Usuario usuario = this.ventana.getUsuario();
 			Partida partida = new Partida(usuario, true, this.conexion.obtenerLuchadores());
 			this.ventana.setPartida(partida);
+			this.seleccionControlador.prepararSeleccion();
 			this.ventana.cambiarPantalla("SELECCION");
 
 		}
-		
-		if(e.getSource() == this.menuPanel.getBtnPersonajes()) {
+
+		if (e.getSource() == this.menuPanel.getBtnPersonajes()) {
 			this.ventana.cambiarPantalla("DESCRIPCION");
 		}
 

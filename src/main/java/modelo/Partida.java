@@ -95,7 +95,7 @@ public class Partida {
 		return rival;
 	}
 
-	//metódos base de datos
+
 	public void registrarVictoria() {
 		usuario.setVictorias(usuario.getVictorias() + 1);
 		ronda++;

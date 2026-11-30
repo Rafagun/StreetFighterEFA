@@ -2,8 +2,11 @@ package vista;
 
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.Image;
+
 
 import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
@@ -62,5 +65,13 @@ public class EstilosVista {
 		etiqueta.setHorizontalAlignment(SwingConstants.CENTER);
 		etiqueta.setBorder(BorderFactory.createLineBorder(ROJO_ERROR, 2));
 		etiqueta.setVisible(false);
+	}
+	
+	public static ImageIcon redimensionarImagen(String ruta, int ancho, int alto) {
+		
+		ImageIcon original = new ImageIcon(EstilosVista.class.getResource(ruta));
+		Image escalada = original.getImage().getScaledInstance(alto, ancho, Image.SCALE_SMOOTH);
+		return new ImageIcon(escalada);
+		
 	}
 }
