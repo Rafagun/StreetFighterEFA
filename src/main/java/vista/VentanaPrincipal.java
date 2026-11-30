@@ -7,6 +7,7 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
+import modelo.Partida;
 import modelo.Usuario;
 
 public class VentanaPrincipal extends JFrame {
@@ -21,6 +22,7 @@ public class VentanaPrincipal extends JFrame {
 	private SeleccionPanel seleccionPanel;
 	private RutaPanel rutaPanel;
 	private Usuario usuario;
+	private Partida partida;
 
 	public VentanaPrincipal() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -57,10 +59,6 @@ public class VentanaPrincipal extends JFrame {
 		cambiarPantalla("LOGIN");
 
 	}
-	
-	
-	
-	
 
 	public Usuario getUsuario() {
 		return usuario;
@@ -129,6 +127,14 @@ public class VentanaPrincipal extends JFrame {
 
 	public void setRutaPanel(RutaPanel rutaPanel) {
 		this.rutaPanel = rutaPanel;
+	}
+
+	public Partida getPartida() {
+		return partida;
+	}
+
+	public void setPartida(Partida partida) {
+		this.partida = partida;
 	}
 
 }

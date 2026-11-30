@@ -1,5 +1,7 @@
 package modelo;
 
+import java.util.Objects;
+
 public class Luchador {
 	private int id_Luchador;
 	private String nombre;
@@ -21,7 +23,7 @@ public class Luchador {
 
 	public Luchador(int id_Luchador, String nombre, String nacionalidad, int edad, int estatura, int peso,
 			int potencia, int velocidad, int fisico, String descripcion) {
-		super();
+	
 		this.id_Luchador = id_Luchador;
 		this.nombre = nombre;
 		this.nacionalidad = nacionalidad;
@@ -34,6 +36,29 @@ public class Luchador {
 		this.descripcion = descripcion;
 		//Tenemos que añadir luego la rutaimagen
 		//this.rutaImagen
+	}
+
+
+
+	
+	//Para comparar un luchador. Ejemplo Ryu de obtener luchadores y obtenerDezbloqueados no es el mismo en memoria, al utilizar contains, remove etc daria error.
+	@Override
+	public int hashCode() {
+		return Objects.hash(id_Luchador);
+	}
+
+
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		Luchador other = (Luchador) obj;
+		return id_Luchador == other.id_Luchador;
 	}
 
 

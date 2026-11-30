@@ -2,39 +2,39 @@ package modelo;
 
 public class Combate {
 
-	private Luchador jugador;
-	private Luchador cpu;
-	private int ronda;
+	private LuchadorEnCombate jugador;
+	private LuchadorEnCombate cpu;
+	private int turno;
 
-	public Combate(Luchador jugador, Luchador cpu) {
+	public Combate(LuchadorEnCombate jugador, LuchadorEnCombate cpu) {
 
 		this.jugador = jugador;
 		this.cpu = cpu;
-		this.ronda = 0;
+		this.turno = 0;
 	}
 
-	public Luchador getJugador() {
+	public LuchadorEnCombate getJugador() {
 		return jugador;
 	}
 
-	public void setJugador(Luchador jugador) {
+	public void setJugador(LuchadorEnCombate jugador) {
 		this.jugador = jugador;
 	}
 
-	public Luchador getCpu() {
+	public LuchadorEnCombate getCpu() {
 		return cpu;
 	}
 
-	public void setCpu(Luchador cpu) {
+	public void setCpu(LuchadorEnCombate cpu) {
 		this.cpu = cpu;
 	}
 
-	public int getRonda() {
-		return ronda;
+	public int getTurno() {
+		return turno;
 	}
 
-	public void setRonda(int ronda) {
-		this.ronda = ronda;
+	public void setTurno(int turno) {
+		this.turno = turno;
 	}
 
 }

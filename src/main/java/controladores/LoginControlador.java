@@ -62,8 +62,9 @@ public class LoginControlador implements ActionListener {
 				return;
 
 			}
-			
+			this.user.setDesbloqueados(this.conexion.obtenerDesbloqueados(this.user));
 			this.ventana.setUsuario(user);
+			this.ventana.getMenuPanel().getLblUsuario().setText("JUGADOR: " + this.user.getNombre().toUpperCase());
 			this.ventana.cambiarPantalla("MENU");
 
 		}

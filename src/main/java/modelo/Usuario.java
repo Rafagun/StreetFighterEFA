@@ -4,7 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Usuario {
-
+	
+	private int idUsuario;
 	private String nombre;
 	private String contrasenia;
 	private int victorias;
@@ -16,7 +17,7 @@ public class Usuario {
 	}
 
 	public Usuario(String nombre, String contrasenia) {
-
+		this.idUsuario=0;
 		this.nombre = nombre;
 		this.contrasenia = contrasenia;
 		this.victorias = 0;
@@ -64,4 +65,13 @@ public class Usuario {
 		this.desbloqueados = desbloqueados;
 	}
 
+	public int getIdUsuario() {
+		return idUsuario;
+	}
+
+	public void setIdUsuario(int idUsuario) {
+		this.idUsuario = idUsuario;
+	}
+
+	
 }
