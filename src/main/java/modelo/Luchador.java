@@ -21,7 +21,7 @@ public class Luchador {
 
 	public Luchador(int id_Luchador, String nombre, String nacionalidad, int edad, int estatura, int peso,
 			int potencia, int velocidad, int fisico, String descripcion) {
-		super();
+	
 		this.id_Luchador = id_Luchador;
 		this.nombre = nombre;
 		this.nacionalidad = nacionalidad;

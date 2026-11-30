@@ -20,7 +20,6 @@ public class BDDConnection {
 
 	private BDDConnection() throws Exception {
 		connection = abrirConnection();
-		luchadores = obtenerLuchadores();
 	}
 
 	public Connection getConnection() {
@@ -58,46 +57,44 @@ public class BDDConnection {
 		}
 		return connection;
 	}
-	
+
 	public ArrayList<Luchador> obtenerLuchadores() {
 		ArrayList<Luchador> luchadores = new ArrayList<Luchador>();
 		String stringSentencia = """
 				SELECT * FROM LUCHADOR
 				""";
-		ResultSet resultSet = null;
-		try (Statement statement = connection.createStatement(); ) {
-			resultSet = statement.executeQuery(stringSentencia);
-			while(resultSet.next()) {
-				Luchador luchador = new Luchador (
-	                    resultSet.getInt("Id_Luchador"),
-	                    resultSet.getString("Nombre"),
-	                    resultSet.getString("Nacionalidad"),
-	                    resultSet.getInt("Edad"),
-	                    resultSet.getInt("Estatura"),
-	                    resultSet.getInt("Peso"),
-	                    resultSet.getInt("Potencia"),
-	                    resultSet.getInt("Velocidad"),
-	                    resultSet.getInt("Fisico"),
-	                    resultSet.getString("Descripcion"));
+		try (Statement statement = connection.createStatement();
+				ResultSet resultSet = statement.executeQuery(stringSentencia)) {
+			while (resultSet.next()) {
+				Luchador luchador = new Luchador(resultSet.getInt("Id_Luchador"), resultSet.getString("Nombre"),
+						resultSet.getString("Nacionalidad"), resultSet.getInt("Edad"), resultSet.getInt("Estatura"),
+						resultSet.getInt("Peso"), resultSet.getInt("Potencia"), resultSet.getInt("Velocidad"),
+						resultSet.getInt("Fisico"), resultSet.getString("Descripcion"));
 				luchadores.add(luchador);
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return luchadores;
+	}
 
-	public Usuario devolverUsuario(String nombre) {
-
-		String sentencia = "SELECT * " + "	FROM USUARIO " + "WHERE NOMBRE = ? ";
+	public ArrayList<Luchador> obtenerDesbloqueados(Usuario usuario) {
+		ArrayList<Luchador> desbloqueados = new ArrayList<>();
+		String sentencia = "SELECT L.Id_Luchador, L.Nombre, L.Edad, L.Nacionalidad, L.Estatura, L.Peso, L.Potencia, L.Velocidad, L.Fisico, L.Descripcion\r\n"
+				+ "FROM LUCHADOR L\r\n" + "INNER JOIN DESBLOQUEO D ON L.Id_Luchador = D.Id_Luchador\r\n"
+				+ "WHERE D.Id_Usuario = ?\r\n" + "ORDER BY L.Id_Luchador";
 
 		try (PreparedStatement statement = connection.prepareStatement(sentencia)) {
+			statement.setInt(1, usuario.getIdUsuario());
+			try (ResultSet resultados = statement.executeQuery()) {
+				while (resultados.next()) {
+					Luchador nuevo = new Luchador(resultados.getInt("Id_Luchador"), resultados.getString("Nombre"),
+							resultados.getString("Nacionalidad"), resultados.getInt("Edad"),
+							resultados.getInt("Estatura"), resultados.getInt("Peso"), resultados.getInt("Potencia"),
+							resultados.getInt("Velocidad"), resultados.getInt("Fisico"),
+							resultados.getString("Descripcion"));
 
-			statement.setString(1, nombre);
-
-			try (ResultSet resultado = statement.executeQuery()) {
-
-				if (resultado.next()) {
-					Usuario usuario = new Usuario();
-					usuario.setNombre(resultado.getString("Nombre"));
-					usuario.setContrasenia(resultado.getString("Contrasenia"));
-					usuario.setVictorias(resultado.getInt("Total_Victorias"));
-					usuario.setDerrotas(resultado.getInt("Total_Derrotas"));
-					return usuario;
+					desbloqueados.add(nuevo);
 				}
 
 			}
@@ -105,35 +102,54 @@ public class BDDConnection {
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
-		return luchadores;
-		
-		
 
+		return desbloqueados;
+	}
+
+	public Usuario devolverUsuario(String nombre) {
+		String sentencia = "SELECT * FROM USUARIO WHERE NOMBRE = ?";
+
+		try (PreparedStatement statement = connection.prepareStatement(sentencia)) {
+			statement.setString(1, nombre);
+
+			try (ResultSet resultado = statement.executeQuery()) {
+				if (resultado.next()) {
+					Usuario usuario = new Usuario();
+					usuario.setIdUsuario(resultado.getInt("Id_Usuario"));
+					usuario.setNombre(resultado.getString("Nombre"));
+					usuario.setContrasenia(resultado.getString("Contrasenia"));
+					usuario.setVictorias(resultado.getInt("Total_Victorias"));
+					usuario.setDerrotas(resultado.getInt("Total_Derrotas"));
+					return usuario;
+				}
+			}
+		} catch (SQLException e) {
 			e.printStackTrace();
 		}
-
 		return null;
 	}
 
 	public void insertarUsuario(Usuario usuario) {
+		String sentencia = "INSERT INTO USUARIO (Nombre, Contrasenia, Total_Victorias, Total_Derrotas) "
+				+ "VALUES (?, ?, ?, ?)";
 
-		String sentencia = "INSERT INTO USUARIO ( Nombre, Contrasenia, Total_Victorias, Total_Derrotas)"
-				+ "VALUES(?,?,?,?)";
 		try (PreparedStatement statement = connection.prepareStatement(sentencia)) {
-
 			statement.setString(1, usuario.getNombre());
 			statement.setString(2, usuario.getContrasenia());
 			statement.setInt(3, usuario.getVictorias());
 			statement.setInt(4, usuario.getDerrotas());
 			int filas = statement.executeUpdate();
+			connection.commit();
 
-			System.out.println("Fila insertada :" + filas);
-
+			System.out.println("Fila insertada: " + filas);
 		} catch (SQLException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
+			try {
+				connection.rollback();
+			} catch (SQLException e1) {
+				e1.printStackTrace();
+			}
 		}
-
 	}
 
 }

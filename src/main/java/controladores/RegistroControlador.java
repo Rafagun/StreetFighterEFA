@@ -72,9 +72,16 @@ public class RegistroControlador implements ActionListener {
 				usuario.setContrasenia(contrasenia);
 				usuario.setVictorias(0);
 				usuario.setDerrotas(0);
-				// rellenar luchadores
+
 				this.conexion.insertarUsuario(usuario);
-				this.ventana.setUsuario(user);
+				this.user = this.conexion.devolverUsuario(nombre);
+				if (this.user == null) {
+					this.registroPanel.getLblError().setVisible(true);
+					this.registroPanel.getLblError().setText("No se ha podido crear el usuario");
+					return;
+				}
+				this.user.setDesbloqueados(this.conexion.obtenerDesbloqueados(this.user));
+				this.ventana.setUsuario(this.user);
 				this.ventana.cambiarPantalla("MENU");
 
 			}
