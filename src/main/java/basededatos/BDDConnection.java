@@ -106,6 +106,52 @@ public class BDDConnection {
 		return desbloqueados;
 	}
 
+	public void actualizarEstadisticas(Usuario usuario) {
+
+		String sentencia = "UPDATE USUARIO SET Total_Victorias = ?, Total_Derrotas = ? WHERE Id_Usuario = ?";
+		try (PreparedStatement statement = connection.prepareStatement(sentencia)) {
+			statement.setInt(1, usuario.getVictorias());
+			statement.setInt(2, usuario.getDerrotas());
+			statement.setInt(3, usuario.getIdUsuario());
+			statement.executeUpdate();
+
+			connection.commit();
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+			try {
+				connection.rollback();
+
+			} catch (SQLException e1) {
+				e1.printStackTrace();
+			}
+
+		}
+
+	}
+
+	public void insertarDesbloqueo(Usuario usuario, Luchador luchador) {
+		// Eliminar victorias y derrotas del desbloqueo
+		String sentencia = "INSERT INTO DESBLOQUEO (Id_Luchador, Id_Usuario)" + "VALUES (?,?)";
+		try (PreparedStatement statement = connection.prepareStatement(sentencia)) {
+			statement.setInt(1, luchador.getId_Luchador());
+			statement.setInt(2, usuario.getIdUsuario());
+			statement.executeUpdate();
+
+			connection.commit();
+		} catch (SQLException e) {
+			e.printStackTrace();
+			try {
+				connection.rollback();
+
+			} catch (SQLException e1) {
+				e1.printStackTrace();
+			}
+
+		}
+
+	}
+
 	public Usuario devolverUsuario(String nombre) {
 		String sentencia = "SELECT * FROM USUARIO WHERE NOMBRE = ?";
 

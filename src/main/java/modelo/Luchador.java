@@ -41,7 +41,7 @@ public class Luchador {
 
 
 	
-	//Para comparar un luchador. Ejemplo Ryu de obtener luchadores y obtenerDeszbloqueados no es el mismo en memoria, al utilizar contains, remove etc daria error.
+	//Para comparar un luchador. Ejemplo Ryu de obtener luchadores y obtenerDezbloqueados no es el mismo en memoria, al utilizar contains, remove etc daria error.
 	@Override
 	public int hashCode() {
 		return Objects.hash(id_Luchador);

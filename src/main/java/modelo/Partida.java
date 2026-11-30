@@ -12,7 +12,7 @@ public class Partida {
 	private Luchador jugador;
 	private List<Luchador> todosLuchadores;
 	private List<Luchador> rivales;
-	private List<Luchador> desbloqueadosPartida;
+
 	private int ronda;
 	private Combate combate;
 
@@ -23,7 +23,6 @@ public class Partida {
 		this.todosLuchadores = todosLuchadores;
 		this.jugador = null;
 		this.rivales = new ArrayList<>();
-		this.desbloqueadosPartida = new ArrayList<>();
 		this.ronda = 0;
 		this.hayPremio = false;
 		this.combate = null;
@@ -31,12 +30,8 @@ public class Partida {
 
 	public void seleccionarRivales() {
 		rivales.clear();
-		Luchador bison = null;
-		for (Luchador luchador : todosLuchadores) {
-			if (luchador.getNombre().equals("M.Bison")) {
-				bison = luchador;
-			}
-		}
+		Luchador bison = todosLuchadores.get(14);
+
 		List<Luchador> candidatos = new ArrayList<Luchador>(todosLuchadores);
 		candidatos.remove(jugador);
 		candidatos.remove(bison);
@@ -77,17 +72,31 @@ public class Partida {
 		ronda = 0;
 	}
 
+	public void iniciarCombate() {
+		LuchadorEnCombate jugadorCombate = new LuchadorEnCombate(this.jugador);
+		LuchadorEnCombate cpuCombate = new LuchadorEnCombate(rivalActual());
+		this.combate = new Combate(jugadorCombate, cpuCombate);
+
+	}
+
+	public Luchador getPremio() {
+
+		if (hayPremio) {
+
+			Luchador premio = rivales.get(4);
+			return premio;
+		}
+
+		return null;
+	}
+
 	public Luchador rivalActual() {
 		Luchador rival = rivales.get(ronda);
 		return rival;
 	}
 
+	//metódos base de datos
 	public void registrarVictoria() {
-
-		Luchador rival = rivalActual();
-		if (!desbloqueadosPartida.contains(rival)) {
-			desbloqueadosPartida.add(rival);
-		}
 		usuario.setVictorias(usuario.getVictorias() + 1);
 		ronda++;
 
@@ -110,6 +119,7 @@ public class Partida {
 
 	}
 
+	
 	public boolean estaDisponible(Luchador luchador) {
 
 		if (!modoHistoria) {
@@ -117,10 +127,6 @@ public class Partida {
 		}
 
 		if (this.usuario.getDesbloqueados().contains(luchador)) {
-			return true;
-		}
-
-		if (this.desbloqueadosPartida.contains(luchador)) {
 			return true;
 		}
 
@@ -180,14 +186,6 @@ public class Partida {
 
 	public void setRivales(List<Luchador> rivales) {
 		this.rivales = rivales;
-	}
-
-	public List<Luchador> getDesbloqueadosPartida() {
-		return desbloqueadosPartida;
-	}
-
-	public void setDesbloqueadosPartida(List<Luchador> desbloqueadosPartida) {
-		this.desbloqueadosPartida = desbloqueadosPartida;
 	}
 
 	public int getRonda() {
