@@ -63,6 +63,7 @@ public class SeleccionPanel extends JPanel {
 			JButton boton = new JButton(NOMBRES[i]);
 			boton.setFont(EstilosVista.FUENTE_TEXTO_NEGRITA);
 			boton.setBackground(GRIS_CELDA);
+			boton.setText("");
 			boton.setForeground(EstilosVista.BLANCO);
 			boton.setVerticalTextPosition(SwingConstants.BOTTOM);
 			boton.setHorizontalTextPosition(SwingConstants.CENTER);
@@ -70,7 +71,7 @@ public class SeleccionPanel extends JPanel {
 			pnlRejilla.add(boton);
 			btnLuchadores[i] = boton;
 		}
-		//btnLuchadores[4].putClientProperty("FlatLaf.style", ESTILO_LUCHADOR_MARCADO);
+		// btnLuchadores[4].putClientProperty("FlatLaf.style", ESTILO_LUCHADOR_MARCADO);
 
 		lblPotencia = crearCabecera("POTENCIA", 1200, 130);
 		lblValorPotencia = crearCelda("40", 1200, 130);
@@ -132,6 +133,16 @@ public class SeleccionPanel extends JPanel {
 		celda.setBounds(x, y + 50, 250, 80);
 		add(celda);
 		return celda;
+	}
+	
+	public void marcarBoton(int indice) {
+		for (int i = 0; i < btnLuchadores.length; i++) {
+			if (i == indice) {
+				btnLuchadores[i].putClientProperty("FlatLaf.style", ESTILO_LUCHADOR_MARCADO);
+			} else {
+				btnLuchadores[i].putClientProperty("FlatLaf.style", ESTILO_LUCHADOR);
+			}
+		}
 	}
 
 	public JLabel getLblTurno() {

@@ -60,9 +60,7 @@ public class BDDConnection {
 
 	public ArrayList<Luchador> obtenerLuchadores() {
 		ArrayList<Luchador> luchadores = new ArrayList<Luchador>();
-		String stringSentencia = """
-				SELECT * FROM LUCHADOR
-				""";
+		String stringSentencia = "SELECT * FROM LUCHADOR ORDER BY Id_Luchador";
 		try (Statement statement = connection.createStatement();
 				ResultSet resultSet = statement.executeQuery(stringSentencia)) {
 			while (resultSet.next()) {
