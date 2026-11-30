@@ -70,7 +70,7 @@ public class EstilosVista {
 	public static ImageIcon redimensionarImagen(String ruta, int ancho, int alto) {
 		
 		ImageIcon original = new ImageIcon(EstilosVista.class.getResource(ruta));
-		Image escalada = original.getImage().getScaledInstance(alto, ancho, Image.SCALE_SMOOTH);
+		Image escalada = original.getImage().getScaledInstance(ancho, alto, Image.SCALE_SMOOTH);
 		return new ImageIcon(escalada);
 		
 	}
