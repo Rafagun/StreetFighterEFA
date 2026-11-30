@@ -3,26 +3,30 @@ package controladores;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import basededatos.BDDConnection;
+import modelo.Partida;
 import modelo.Usuario;
 import vista.MenuPanel;
 import vista.VentanaPrincipal;
 
 public class MenuControlador implements ActionListener {
 
-	private Usuario usuario;
+
 	private MenuPanel menuPanel;
 	private VentanaPrincipal ventana;
+	private BDDConnection conexion;
 
-	public MenuControlador(VentanaPrincipal ventana) {
+	public MenuControlador(VentanaPrincipal ventana) throws Exception {
+		this.conexion = BDDConnection.getInstance();
 		this.ventana = ventana;
-		this.usuario = ventana.getUsuario();
 		this.menuPanel = ventana.getMenuPanel();
 
 		this.menuPanel.getBtnAyuda().addActionListener(this);
 		this.menuPanel.getBtnEnfrentamiento().addActionListener(this);
 		this.menuPanel.getBtnHistoria().addActionListener(this);
 		this.menuPanel.getBtnPersonajes().addActionListener(this);
-		this.menuPanel.getLblUsuario().setText("JUGADOR: " + this.usuario.getNombre().toUpperCase());
+
+		
 	}
 
 	public void actionPerformed(ActionEvent e) {
@@ -32,13 +36,19 @@ public class MenuControlador implements ActionListener {
 		}
 		
 		if(e.getSource()== this.menuPanel.getBtnEnfrentamiento()) {
-			this.ventana.cambiarPantalla("SELECCION");  
-			//Hay que crear clase partida y desde aquí le pasamos el modo(boolean) el usuario y los personajes que ya tiene desbloqueados
+	
+			Usuario usuario = this.ventana.getUsuario();
+			Partida partida = new Partida(usuario, false, this.conexion.obtenerLuchadores());
+			this.ventana.setPartida(partida);
+			this.ventana.cambiarPantalla("SELECCION");
 		}
 		
 		if(e.getSource()== this.menuPanel.getBtnHistoria()) {
+			Usuario usuario = this.ventana.getUsuario();
+			Partida partida = new Partida(usuario, true, this.conexion.obtenerLuchadores());
+			this.ventana.setPartida(partida);
 			this.ventana.cambiarPantalla("SELECCION");
-			//Hay que crear clase partida y desde aquí le pasamos el modo(boolean) el usuario y los personajes que ya tiene desbloqueados
+
 		}
 		
 		if(e.getSource() == this.menuPanel.getBtnPersonajes()) {

@@ -82,6 +82,7 @@ public class RegistroControlador implements ActionListener {
 				}
 				this.user.setDesbloqueados(this.conexion.obtenerDesbloqueados(this.user));
 				this.ventana.setUsuario(this.user);
+				this.ventana.getMenuPanel().getLblUsuario().setText("JUGADOR: " + this.user.getNombre().toUpperCase());
 				this.ventana.cambiarPantalla("MENU");
 
 			}
