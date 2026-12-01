@@ -3,6 +3,7 @@ package mainApp;
 import com.formdev.flatlaf.FlatDarkLaf;
 
 import basededatos.BDDConnection;
+import controladores.DescripcionControlador;
 import controladores.LoginControlador;
 import controladores.MenuControlador;
 import controladores.RegistroControlador;
@@ -20,6 +21,7 @@ public class PrincipalApp {
 			RegistroControlador registroControlador = new RegistroControlador(frame);
 			SeleccionControlador seleccionControlador = new SeleccionControlador(frame);
 			MenuControlador menuControlador = new MenuControlador(frame, seleccionControlador);
+			DescripcionControlador descripcionControlador = new DescripcionControlador(frame);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
