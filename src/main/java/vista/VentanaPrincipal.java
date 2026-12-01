@@ -55,8 +55,8 @@ public class VentanaPrincipal extends JFrame {
 
 		rutaPanel = new RutaPanel();
 		contentPane.add(rutaPanel, "RUTA");
-
-		cambiarPantalla("COMBATE");
+		
+		cambiarPantalla("LOGIN");
 
 	}
 

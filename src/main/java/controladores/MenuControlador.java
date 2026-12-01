@@ -2,8 +2,10 @@ package controladores;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.List;
 
 import basededatos.BDDConnection;
+import modelo.Luchador;
 import modelo.Partida;
 import modelo.Usuario;
 import vista.MenuPanel;
@@ -52,7 +54,7 @@ public class MenuControlador implements ActionListener {
 
 		}
 
-		if (e.getSource() == this.menuPanel.getBtnPersonajes()) {
+		if (e.getSource() == this.menuPanel.getBtnPersonajes()) {			
 			this.ventana.cambiarPantalla("DESCRIPCION");
 		}
 
