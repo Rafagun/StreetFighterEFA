@@ -5,6 +5,7 @@ import java.awt.ComponentOrientation;
 import java.awt.Dimension;
 
 import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -27,7 +28,7 @@ public class CombatePanel extends JPanel {
 	private JLabel lblNombreCpu;
 	private JLabel lblVidaCpu;
 	private JLabel lblImagenJugador;
-	private JLabel lblImagenCpu;
+	private LabelEspejo lblImagenCpu;
 	private JButton btnAtacar;
 	private JButton btnDefender;
 	private JButton btnDescansar;
@@ -72,8 +73,8 @@ public class CombatePanel extends JPanel {
 		lblNombreCpu = crearNombre("BLANKA", SwingConstants.RIGHT, 880, 100);
 		lblVidaCpu = crearNumero("61", 1300, 100);
 
-		lblImagenJugador = crearImagen(90, 210);
-		lblImagenCpu = crearImagen(970, 210);
+		lblImagenJugador = crearImagen(90, 210, false);
+		lblImagenCpu = (LabelEspejo) crearImagen(970, 210, true);
 
 		int xBotones = (EstilosVista.ANCHO_VENTANA - EstilosVista.ANCHO_BOTON_COMBATE) / 2;
 		int separacion = EstilosVista.ALTO_BOTON_COMBATE + EstilosVista.SEPARACION_BOTONES;
@@ -139,8 +140,14 @@ public class CombatePanel extends JPanel {
 		return nombre;
 	}
 
-	private JLabel crearImagen(int x, int y) {
-		JLabel imagen = new JLabel();
+	private JLabel crearImagen(int x, int y, boolean espejo) {
+		JLabel imagen;
+		if (espejo) {
+			imagen = new LabelEspejo();
+		}
+		else {
+			imagen = new JLabel();
+		}
 		imagen.setHorizontalAlignment(SwingConstants.CENTER);
 		imagen.setBorder(BorderFactory.createLineBorder(GRIS_MARCO, 4));
 		imagen.setBounds(x, y, 440, 430);
@@ -158,7 +165,7 @@ public class CombatePanel extends JPanel {
 		add(boton);
 		return boton;
 	}
-
+	
 	private JLabel crearCansancio(String texto, int alineacion, int x, int y) {
 		JLabel cansancio = new JLabel(texto, alineacion);
 		cansancio.setFont(EstilosVista.FUENTE_BOTON_PEQUENO);

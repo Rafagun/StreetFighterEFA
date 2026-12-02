@@ -1,14 +1,15 @@
 package vista;
 
 import java.awt.CardLayout;
-import java.awt.EventQueue;
 
+import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
 
 import modelo.Partida;
 import modelo.Usuario;
+import java.awt.Toolkit;
 
 public class VentanaPrincipal extends JFrame {
 
@@ -25,6 +26,7 @@ public class VentanaPrincipal extends JFrame {
 	private Partida partida;
 
 	public VentanaPrincipal() {
+		setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/img/icono_logo.png")));
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setResizable(false);
 		setTitle("Street Figther");
@@ -56,7 +58,7 @@ public class VentanaPrincipal extends JFrame {
 		rutaPanel = new RutaPanel();
 		contentPane.add(rutaPanel, "RUTA");
 
-		cambiarPantalla("COMBATE");
+		cambiarPantalla("LOGIN");
 
 	}
 

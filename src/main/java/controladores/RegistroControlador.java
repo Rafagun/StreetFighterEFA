@@ -30,7 +30,7 @@ public class RegistroControlador implements ActionListener {
 
 		if (e.getSource() == this.registroPanel.getBtnVolver()) {
 
-			this.ventana.cambiarPantalla("INICIO");
+			this.ventana.cambiarPantalla("LOGIN");
 		}
 
 		if (e.getSource() == this.registroPanel.getBtnCrearCuenta()) {
