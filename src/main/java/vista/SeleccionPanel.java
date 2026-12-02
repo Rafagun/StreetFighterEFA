@@ -5,6 +5,7 @@ import java.awt.Dimension;
 import java.awt.GridLayout;
 
 import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -97,6 +98,10 @@ public class SeleccionPanel extends JPanel {
 		btnVolver.putClientProperty("FlatLaf.style", EstilosVista.ESTILO_BOTON);
 		btnVolver.setBounds(30, 665, 150, 60);
 		add(btnVolver);
+		
+		JLabel fondo = new JLabel(new ImageIcon(getClass().getResource("/img/imagenesPaneles/fondo_info_luchador_1500x800.png")));
+		fondo.setBounds(0, 0, 1500, 800);
+		add(fondo);
 	}
 
 	private JLabel crearTitulo(String texto, int x, int y, int ancho) {

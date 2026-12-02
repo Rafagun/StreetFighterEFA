@@ -74,7 +74,7 @@ public class RegistroPanel extends JPanel {
 		EstilosVista.estilizarBoton(btnCrearCuenta);
 		add(btnCrearCuenta);
 
-		btnVolver = new JButton("Volver");
+		btnVolver = new JButton("Volver a inicio");
 		btnVolver.setBounds(760, 654, 190, 45);
 		EstilosVista.estilizarBoton(btnVolver);
 		add(btnVolver);
