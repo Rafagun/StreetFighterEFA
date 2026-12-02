@@ -50,7 +50,7 @@ public class BDDConnection {
 			Class.forName(driver);
 			connection = DriverManager.getConnection(url, usuario, password);
 			connection.setAutoCommit(false);
-			System.out.println("Conexión realizada");
+
 		} catch (IOException | ClassNotFoundException | SQLException e) {
 			e.printStackTrace();
 			throw e;

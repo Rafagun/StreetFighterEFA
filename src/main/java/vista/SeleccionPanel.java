@@ -88,7 +88,7 @@ public class SeleccionPanel extends JPanel {
 		btnSeleccionar.setBackground(EstilosVista.AZUL);
 		btnSeleccionar.setForeground(EstilosVista.BLANCO);
 		btnSeleccionar.putClientProperty("FlatLaf.style", EstilosVista.ESTILO_BOTON_COMBATE);
-		btnSeleccionar.setBounds(1180, 650, 270, EstilosVista.ALTO_BOTON_PEQUENO);
+		btnSeleccionar.setBounds(1167, 638, 270, EstilosVista.ALTO_BOTON_PEQUENO);
 		add(btnSeleccionar);
 
 		btnVolver = new JButton("Atrás");
@@ -96,7 +96,7 @@ public class SeleccionPanel extends JPanel {
 		btnVolver.setBackground(EstilosVista.MELOCOTON);
 		btnVolver.setForeground(EstilosVista.NEGRO);
 		btnVolver.putClientProperty("FlatLaf.style", EstilosVista.ESTILO_BOTON);
-		btnVolver.setBounds(30, 665, 150, 60);
+		btnVolver.setBounds(40, 659, 150, 60);
 		add(btnVolver);
 		
 		JLabel fondo = new JLabel(new ImageIcon(getClass().getResource("/img/imagenesPaneles/fondo_info_luchador_1500x800.png")));
