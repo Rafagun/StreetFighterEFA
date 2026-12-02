@@ -22,6 +22,7 @@ public class VentanaPrincipal extends JFrame {
 	private CombatePanel combatePanel;
 	private SeleccionPanel seleccionPanel;
 	private RutaPanel rutaPanel;
+	private AyudaPanel ayudaPanel;
 	private Usuario usuario;
 	private Partida partida;
 
@@ -57,6 +58,9 @@ public class VentanaPrincipal extends JFrame {
 
 		rutaPanel = new RutaPanel();
 		contentPane.add(rutaPanel, "RUTA");
+
+		ayudaPanel = new AyudaPanel();
+		contentPane.add(ayudaPanel, "AYUDA");
 
 		cambiarPantalla("LOGIN");
 
@@ -137,6 +141,14 @@ public class VentanaPrincipal extends JFrame {
 
 	public void setPartida(Partida partida) {
 		this.partida = partida;
+	}
+
+	public AyudaPanel getAyudaPanel() {
+		return ayudaPanel;
+	}
+
+	public void setAyudaPanel(AyudaPanel ayudaPanel) {
+		this.ayudaPanel = ayudaPanel;
 	}
 
 }

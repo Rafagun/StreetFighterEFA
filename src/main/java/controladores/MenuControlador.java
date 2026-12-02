@@ -33,7 +33,7 @@ public class MenuControlador implements ActionListener {
 	public void actionPerformed(ActionEvent e) {
 
 		if (e.getSource() == this.menuPanel.getBtnAyuda()) {
-			this.ventana.cambiarPantalla("AYUDA"); // Está sin hacer el panel
+			this.ventana.cambiarPantalla("AYUDA"); 
 		}
 
 		if (e.getSource() == this.menuPanel.getBtnEnfrentamiento()) {
