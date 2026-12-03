@@ -1,6 +1,5 @@
 package vista;
 
-import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import javax.swing.ImageIcon;
@@ -28,14 +27,14 @@ public class RutaPanel extends JPanel {
 		setPreferredSize(new Dimension(EstilosVista.ANCHO_VENTANA, EstilosVista.ALTO_VENTANA));
 
 		lblTitulo = new JLabel("MODO HISTORIA", SwingConstants.CENTER);
-		lblTitulo.setForeground(EstilosVista.NEGRO);
-		lblTitulo.setFont(new Font("Tahoma", Font.BOLD, 36));
+		lblTitulo.setForeground(EstilosVista.AMARILLO);
+		lblTitulo.setFont(EstilosVista.FUENTE_TITULO);
 		lblTitulo.setBounds(0, 20, EstilosVista.ANCHO_VENTANA, 50);
 		add(lblTitulo);
 
 		lblJugador = new JLabel();
 		lblJugador.setBounds(650, 80, 200, 200);
-		lblJugador.setBorder(new LineBorder(Color.yellow));
+		lblJugador.setBorder(new LineBorder(EstilosVista.AMARILLO));
 		add(lblJugador);
 
 		lblNombreJugador = new JLabel("", SwingConstants.CENTER);
@@ -69,7 +68,7 @@ public class RutaPanel extends JPanel {
 
 			if (!esJefe) {
 				lblFlechas[i] = new JLabel("▶", SwingConstants.CENTER);
-				lblFlechas[i].setForeground(EstilosVista.NEGRO);
+				lblFlechas[i].setForeground(EstilosVista.AMARILLO);
 				lblFlechas[i].setFont(new Font("Dialog", Font.BOLD, 30));
 				lblFlechas[i].setBounds(x + 150, 430, 60, 50);
 				add(lblFlechas[i]);

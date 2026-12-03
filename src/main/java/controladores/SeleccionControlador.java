@@ -17,6 +17,7 @@ public class SeleccionControlador implements ActionListener {
 	private SeleccionPanel seleccionPanel;
 	private VentanaPrincipal ventana;
 	private Luchador luchadorEscogido;
+	private int indiceJugador;
 	private CombateControlador combateControlador;
 
 	public SeleccionControlador(VentanaPrincipal ventana, CombateControlador combateControlador) {
@@ -24,6 +25,7 @@ public class SeleccionControlador implements ActionListener {
 		this.ventana = ventana;
 		this.luchadorEscogido = null;
 		this.seleccionPanel = ventana.getSeleccionPanel();
+		this.indiceJugador=-1;
 		for (JButton boton : this.seleccionPanel.getBtnLuchadores()) {
 			boton.addActionListener(this);
 		}
@@ -37,7 +39,7 @@ public class SeleccionControlador implements ActionListener {
 		for (int i = 0; i < botones.length; i++) {
 			if (e.getSource() == botones[i]) {
 				this.luchadorEscogido = this.ventana.getPartida().getTodosLuchadores().get(i);
-				this.seleccionPanel.marcarBoton(i);
+				this.seleccionPanel.marcarBoton(i, this.indiceJugador);
 				this.seleccionPanel.getBtnSeleccionar().setEnabled(true);
 				this.seleccionPanel.getLblValorPotencia().setText(String.valueOf(luchadorEscogido.getPotencia()));
 				this.seleccionPanel.getLblValorVelocidad().setText(String.valueOf(luchadorEscogido.getVelocidad()));
@@ -56,13 +58,14 @@ public class SeleccionControlador implements ActionListener {
 				
 				if (partida.getJugador() == null) {
 					partida.setJugador(this.luchadorEscogido);
+					this.indiceJugador= partida.getTodosLuchadores().indexOf(this.luchadorEscogido);
 					this.seleccionPanel.getLblTurno().setText("CPU");
 					this.luchadorEscogido = null;
 					this.seleccionPanel.getLblValorPotencia().setText("");
 					this.seleccionPanel.getLblValorVelocidad().setText("");
 					this.seleccionPanel.getLblValorFisico().setText("");
 					this.seleccionPanel.getBtnSeleccionar().setEnabled(false);
-					this.seleccionPanel.marcarBoton(-1);
+					this.seleccionPanel.marcarBoton(-1, this.indiceJugador);
 
 				} else {
 					partida.elegirRivalEnfrentamiento(this.luchadorEscogido);
@@ -97,6 +100,7 @@ public class SeleccionControlador implements ActionListener {
 		List<Luchador> todosLuchadores = partida.getTodosLuchadores();
 		JButton[] botones = this.seleccionPanel.getBtnLuchadores();
 		this.luchadorEscogido = null;
+		this.indiceJugador = -1;
 		this.seleccionPanel.getLblTurno().setText("JUGADOR");
 
 		for (int i = 0; i < botones.length; i++) {
@@ -107,7 +111,7 @@ public class SeleccionControlador implements ActionListener {
 		this.seleccionPanel.getLblValorPotencia().setText("");
 		this.seleccionPanel.getLblValorVelocidad().setText("");
 		this.seleccionPanel.getLblValorFisico().setText("");
-		this.seleccionPanel.marcarBoton(-1);
+		this.seleccionPanel.marcarBoton(-1, this.indiceJugador);
 		this.seleccionPanel.getBtnSeleccionar().setEnabled(false);
 
 	}

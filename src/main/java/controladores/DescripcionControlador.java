@@ -45,8 +45,8 @@ public class DescripcionControlador implements ActionListener {
 				if (luchador != null) {
 					this.descripcionPanel.getLblValorNombre().setText(luchador.getNombre());
 					this.descripcionPanel.getLblValorEdad().setText(String.valueOf(luchador.getEdad()));
-					this.descripcionPanel.getLblValorEstatura().setText(String.valueOf(luchador.getEstatura()));
-					this.descripcionPanel.getLblValorPeso().setText(String.valueOf(luchador.getPeso()));
+					this.descripcionPanel.getLblValorEstatura().setText(String.format("%d,%02d m", luchador.getEstatura() / 100, luchador.getEstatura() % 100));
+					this.descripcionPanel.getLblValorPeso().setText(luchador.getPeso() + " kg");
 					this.descripcionPanel.getLblValorPotencia().setText(String.valueOf(luchador.getPotencia()));
 					this.descripcionPanel.getLblValorVelocidad().setText(String.valueOf(luchador.getVelocidad()));
 					this.descripcionPanel.getLblValorFisico().setText(String.valueOf(luchador.getFisico()));
