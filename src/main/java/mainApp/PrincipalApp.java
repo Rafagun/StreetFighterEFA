@@ -1,5 +1,7 @@
 package mainApp;
 
+import javax.swing.JOptionPane;
+
 import com.formdev.flatlaf.FlatDarkLaf;
 
 import basededatos.BDDConnection;
@@ -27,6 +29,8 @@ public class PrincipalApp {
 			DescripcionControlador descripcionControlador = new DescripcionControlador(frame);
 			AyudaControlador ayudaControlador = new AyudaControlador(frame);
 		} catch (Exception e) {
+			JOptionPane.showMessageDialog(null, "No se puede conectar con la base de datos.\nArranca Docker y vuelve a abrir el juego.", "Error de conexión", JOptionPane.ERROR_MESSAGE);
+			System.exit(0);
 			e.printStackTrace();
 		}
 	}

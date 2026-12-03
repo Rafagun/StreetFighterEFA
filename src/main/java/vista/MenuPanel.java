@@ -16,7 +16,7 @@ public class MenuPanel extends JPanel {
 
 	private static final int X_BOTONES = 100;
 	private static final int Y_MODOS = 150;
-	private static final int Y_OPCIONES = 510;
+	private static final int Y_OPCIONES = 450;
 
 	private JButton btnHistoria;
 	private JButton btnEnfrentamiento;
@@ -25,6 +25,7 @@ public class MenuPanel extends JPanel {
 	private JLabel lblLogo;
 	private JLabel lblFondo;
 	private JLabel lblUsuario;
+	private JButton btnCerrarSesion;
 
 	public MenuPanel() {
 		setSize(EstilosVista.ANCHO_VENTANA, EstilosVista.ALTO_VENTANA);
@@ -69,6 +70,10 @@ public class MenuPanel extends JPanel {
 		lblUsuario.setBounds(1080, 40, 380, 55);
 		add(lblUsuario);
 
+		btnCerrarSesion = crearBoton("Cerrar sesión", EstilosVista.MELOCOTON, EstilosVista.FUENTE_BOTON_PEQUENO);
+		btnCerrarSesion.setBounds(X_BOTONES, Y_OPCIONES + (altoPequeno + separacion) * 2, ancho, altoPequeno);
+		add(btnCerrarSesion);
+		
 		lblFondo = new JLabel();
 		lblFondo.setIcon(new ImageIcon(getClass().getResource("/gif/fondo_ryu_animado.gif")));
 		lblFondo.setHorizontalAlignment(SwingConstants.CENTER);
@@ -120,6 +125,14 @@ public class MenuPanel extends JPanel {
 
 	public void setBtnAyuda(JButton btnAyuda) {
 		this.btnAyuda = btnAyuda;
+	}
+
+	public JButton getBtnCerrarSesion() {
+		return btnCerrarSesion;
+	}
+
+	public void setBtnCerrarSesion(JButton btnCerrarSesion) {
+		this.btnCerrarSesion = btnCerrarSesion;
 	}
 
 }
