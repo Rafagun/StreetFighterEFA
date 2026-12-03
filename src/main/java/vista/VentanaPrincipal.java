@@ -25,6 +25,7 @@ public class VentanaPrincipal extends JFrame {
 	private AyudaPanel ayudaPanel;
 	private Usuario usuario;
 	private Partida partida;
+	private ResultadoPanel resultadoPanel;
 
 	public VentanaPrincipal() {
 		setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/img/icono_logo.png")));
@@ -61,6 +62,7 @@ public class VentanaPrincipal extends JFrame {
 
 		ayudaPanel = new AyudaPanel();
 		contentPane.add(ayudaPanel, "AYUDA");
+		
 
 		cambiarPantalla("LOGIN");
 

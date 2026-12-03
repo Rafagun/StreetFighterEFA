@@ -17,8 +17,9 @@ public class SeleccionControlador implements ActionListener {
 	private SeleccionPanel seleccionPanel;
 	private VentanaPrincipal ventana;
 	private Luchador luchadorEscogido;
+	private CombateControlador combateControlador;
 
-	public SeleccionControlador(VentanaPrincipal ventana) {
+	public SeleccionControlador(VentanaPrincipal ventana, CombateControlador combateControlador) {
 
 		this.ventana = ventana;
 		this.luchadorEscogido = null;
@@ -28,6 +29,7 @@ public class SeleccionControlador implements ActionListener {
 		}
 		this.seleccionPanel.getBtnSeleccionar().addActionListener(this);
 		this.seleccionPanel.getBtnVolver().addActionListener(this);
+		this.combateControlador = combateControlador;
 	}
 
 	public void actionPerformed(ActionEvent e) {
@@ -66,6 +68,7 @@ public class SeleccionControlador implements ActionListener {
 					partida.elegirRivalEnfrentamiento(this.luchadorEscogido);
 					partida.iniciarCombate();
 					this.ventana.cambiarPantalla("COMBATE");
+					combateControlador.prepararCombate();
 				}
 
 			}

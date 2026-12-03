@@ -37,10 +37,18 @@ public class CombatePanel extends JPanel {
 	private JProgressBar barCansancioJugador;
 	private JProgressBar barCansancioCpu;
 	private JLabel lblCansancioCpu;
+	private JLabel lblFondoJugador;
+	private JLabel lblFondoCpu;
+	private JLabel lblAccionJugador;
+	private JLabel lblAccionCpu;
+	private ResultadoPanel resultadoPanel;
 
 	public CombatePanel() {
 		setLayout(null);
 		setPreferredSize(new Dimension(EstilosVista.ANCHO_VENTANA, EstilosVista.ALTO_VENTANA));
+
+		resultadoPanel = new ResultadoPanel();
+		add(resultadoPanel);
 
 		barVidaJugador = crearBarraVida(90, 30);
 		barVidaJugador.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
@@ -76,6 +84,18 @@ public class CombatePanel extends JPanel {
 		lblImagenJugador = crearImagen(90, 210, false);
 		lblImagenCpu = (LabelEspejo) crearImagen(970, 210, true);
 
+		lblAccionJugador = new JLabel("", SwingConstants.CENTER);
+		lblAccionJugador.setFont(EstilosVista.FUENTE_BOTON_PEQUENO);
+		lblAccionJugador.setForeground(EstilosVista.BLANCO);
+		lblAccionJugador.setBounds(90, 172, 440, 36);
+		add(lblAccionJugador);
+
+		lblAccionCpu = new JLabel("", SwingConstants.CENTER);
+		lblAccionCpu.setFont(EstilosVista.FUENTE_BOTON_PEQUENO);
+		lblAccionCpu.setForeground(EstilosVista.BLANCO);
+		lblAccionCpu.setBounds(970, 172, 440, 36);
+		add(lblAccionCpu);
+
 		int xBotones = (EstilosVista.ANCHO_VENTANA - EstilosVista.ANCHO_BOTON_COMBATE) / 2;
 		int separacion = EstilosVista.ALTO_BOTON_COMBATE + EstilosVista.SEPARACION_BOTONES;
 		btnAtacar = crearBotonAccion("ATACAR", xBotones, 290, EstilosVista.ROJO);
@@ -97,6 +117,16 @@ public class CombatePanel extends JPanel {
 		barCansancioCpu = crearBarraCansancio(770, 685);
 		barCansancioCpu.setValue(83);
 		lblCansancioCpu = crearCansancio("83", SwingConstants.LEFT, 1220, 670);
+
+		lblFondoJugador = new JLabel();
+		lblFondoJugador.setIcon(new ImageIcon(getClass().getResource("/img/imagenesPaneles/fondo_combate_jugador.jpg")));
+		lblFondoJugador.setBounds(94, 214, 432, 422);
+		add(lblFondoJugador);
+
+		lblFondoCpu = new JLabel();
+		lblFondoCpu.setIcon(new ImageIcon(getClass().getResource("/img/imagenesPaneles/fondo_combate_cpu.jpg")));
+		lblFondoCpu.setBounds(974, 214, 432, 422);
+		add(lblFondoCpu);
 	}
 
 	private JProgressBar crearBarraVida(int x, int y) {
@@ -165,7 +195,7 @@ public class CombatePanel extends JPanel {
 		add(boton);
 		return boton;
 	}
-	
+
 	private JLabel crearCansancio(String texto, int alineacion, int x, int y) {
 		JLabel cansancio = new JLabel(texto, alineacion);
 		cansancio.setFont(EstilosVista.FUENTE_BOTON_PEQUENO);
@@ -245,5 +275,17 @@ public class CombatePanel extends JPanel {
 
 	public JLabel getLblCansancioCpu() {
 		return lblCansancioCpu;
+	}
+
+	public JLabel getLblAccionJugador() {
+		return lblAccionJugador;
+	}
+
+	public JLabel getLblAccionCpu() {
+		return lblAccionCpu;
+	}
+
+	public ResultadoPanel getResultadoPanel() {
+		return resultadoPanel;
 	}
 }
