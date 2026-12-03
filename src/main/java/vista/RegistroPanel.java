@@ -88,6 +88,13 @@ public class RegistroPanel extends JPanel {
 		fondo.setBounds(0, 0, EstilosVista.ANCHO_VENTANA, EstilosVista.ALTO_VENTANA);
 		add(fondo);
 	}
+	
+	public void limpiar() {
+		txtUsuario.setText("");
+		pwdContrasena.setText("");
+		pwdRepetirContrasena.setText("");
+		lblError.setVisible(false);
+	}
 
 	public JTextField getTxtUsuario() {
 		return txtUsuario;

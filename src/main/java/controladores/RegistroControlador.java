@@ -29,13 +29,13 @@ public class RegistroControlador implements ActionListener {
 	public void actionPerformed(ActionEvent e) {
 
 		if (e.getSource() == this.registroPanel.getBtnVolver()) {
-
+			this.registroPanel.limpiar();
 			this.ventana.cambiarPantalla("LOGIN");
 		}
 
 		if (e.getSource() == this.registroPanel.getBtnCrearCuenta()) {
 
-			String nombre = this.registroPanel.getTxtUsuario().getText();
+			String nombre = this.registroPanel.getTxtUsuario().getText().trim();
 			String contrasenia = new String(this.registroPanel.getPwdContrasena().getPassword());
 			String contraseniaRepetida = new String(this.registroPanel.getPwdRepetirContrasena().getPassword());
 
@@ -51,7 +51,7 @@ public class RegistroControlador implements ActionListener {
 			}
 			if (contraseniaRepetida.isBlank()) {
 				this.registroPanel.getLblError().setVisible(true);
-				this.registroPanel.getLblError().setText("La contraseña es obligatoria");
+				this.registroPanel.getLblError().setText("Repite la contraseña");
 				return;
 			}
 
@@ -83,6 +83,7 @@ public class RegistroControlador implements ActionListener {
 				this.user.setDesbloqueados(this.conexion.obtenerDesbloqueados(this.user));
 				this.ventana.setUsuario(this.user);
 				this.ventana.getMenuPanel().getLblUsuario().setText("JUGADOR: " + this.user.getNombre().toUpperCase());
+				this.registroPanel.limpiar();
 				this.ventana.cambiarPantalla("MENU");
 
 			}
