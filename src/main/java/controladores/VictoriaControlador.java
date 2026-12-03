@@ -15,10 +15,10 @@ public class VictoriaControlador implements ActionListener {
 	private VentanaPrincipal ventana;
 	private VictoriaPanel victoriaPanel;
 
-	public VictoriaControlador(VentanaPrincipal ventana, VictoriaPanel panelVictoria) {
+	public VictoriaControlador(VentanaPrincipal ventana) {
 
 		this.ventana = ventana;
-		this.victoriaPanel = panelVictoria;
+		this.victoriaPanel = ventana.getVictoriaPanel();
 		this.victoriaPanel.getBtnMenu().addActionListener(this);
 	
 	}
