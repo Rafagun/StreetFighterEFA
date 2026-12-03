@@ -198,6 +198,7 @@ public class CombateControlador implements ActionListener, KeyListener {
 						if (partida.isHayPremio()) {
 							try {
 								BDDConnection.getInstance().insertarDesbloqueo(partida.getPremio().getId_Luchador(), ventana.getUsuario().getIdUsuario());
+								ventana.getUsuario().getDesbloqueados().add(partida.getPremio());
 							} catch (Exception e1) {
 								e1.printStackTrace();
 							}
