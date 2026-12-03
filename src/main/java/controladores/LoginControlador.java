@@ -25,13 +25,16 @@ public class LoginControlador implements ActionListener {
 
 		this.loginPanel.getBtnEntrar().addActionListener(this);
 		this.loginPanel.getBtnRegistrarse().addActionListener(this);
+		this.loginPanel.getTxtUsuario().addActionListener(this);
+		this.loginPanel.getPwdContrasena().addActionListener(this);
 
 	}
 
 	@Override
 	public void actionPerformed(ActionEvent e) {
 
-		if (e.getSource() == this.loginPanel.getBtnEntrar()) {
+		if (e.getSource() == this.loginPanel.getBtnEntrar() || e.getSource() == this.loginPanel.getTxtUsuario()
+				|| e.getSource() == this.loginPanel.getPwdContrasena()) {
 
 			String nombre = this.loginPanel.getTxtUsuario().getText().trim();
 			String contrasenia = new String(this.loginPanel.getPwdContrasena().getPassword());
@@ -77,5 +80,4 @@ public class LoginControlador implements ActionListener {
 		}
 
 	}
-
 }

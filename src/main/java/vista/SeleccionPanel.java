@@ -45,6 +45,7 @@ public class SeleccionPanel extends JPanel {
 	private JLabel lblValorFisico;
 	private JButton btnSeleccionar;
 	private JButton btnVolver;
+	private JLabel lblNombreLuchador;
 
 	public SeleccionPanel() {
 		setLayout(null);
@@ -72,7 +73,6 @@ public class SeleccionPanel extends JPanel {
 			pnlRejilla.add(boton);
 			btnLuchadores[i] = boton;
 		}
-		// btnLuchadores[4].putClientProperty("FlatLaf.style", ESTILO_LUCHADOR_MARCADO);
 
 		lblPotencia = crearCabecera("POTENCIA", 1200, 130);
 		lblValorPotencia = crearCelda("40", 1200, 130);
@@ -82,6 +82,12 @@ public class SeleccionPanel extends JPanel {
 
 		lblFisico = crearCabecera("FÍSICO", 1200, 450);
 		lblValorFisico = crearCelda("30", 1200, 450);
+
+		lblNombreLuchador = new JLabel("", SwingConstants.CENTER);
+		lblNombreLuchador.setFont(EstilosVista.FUENTE_BOTON_PEQUENO);
+		lblNombreLuchador.setForeground(EstilosVista.AMARILLO);
+		lblNombreLuchador.setBounds(1200, 585, 250, 45);
+		add(lblNombreLuchador);
 
 		btnSeleccionar = new JButton("SELECCIONAR");
 		btnSeleccionar.setFont(EstilosVista.FUENTE_BOTON_PEQUENO);
@@ -141,14 +147,15 @@ public class SeleccionPanel extends JPanel {
 		return celda;
 	}
 
-	public void marcarBoton(int indice , int indiceJugador) {
+	public void marcarBoton(int indice, int indiceJugador) {
 		for (int i = 0; i < btnLuchadores.length; i++) {
 			if (i == indice) {
 				btnLuchadores[i].putClientProperty("FlatLaf.style", ESTILO_LUCHADOR_MARCADO);
-			} else if( i == indiceJugador) {{
-				btnLuchadores[i].putClientProperty("FlatLaf.style", ESTILO_LUCHADOR_JUGADOR);
-			}
-				
+			} else if (i == indiceJugador) {
+				{
+					btnLuchadores[i].putClientProperty("FlatLaf.style", ESTILO_LUCHADOR_JUGADOR);
+				}
+
 			} else {
 				btnLuchadores[i].putClientProperty("FlatLaf.style", ESTILO_LUCHADOR);
 			}
@@ -182,4 +189,9 @@ public class SeleccionPanel extends JPanel {
 	public JButton getBtnVolver() {
 		return btnVolver;
 	}
+
+	public JLabel getLblNombreLuchador() {
+		return lblNombreLuchador;
+	}
+
 }

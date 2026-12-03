@@ -29,7 +29,7 @@ public class VentanaPrincipal extends JFrame {
 
 	public VentanaPrincipal() {
 		setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/img/icono_logo.png")));
-		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
 		setResizable(false);
 		setTitle("Street Fighter");
 		setBounds(100, 15, 1500, 800);

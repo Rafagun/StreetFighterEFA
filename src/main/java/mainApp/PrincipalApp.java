@@ -12,6 +12,7 @@ import controladores.LoginControlador;
 import controladores.MenuControlador;
 import controladores.RegistroControlador;
 import controladores.SeleccionControlador;
+import controladores.VentanaControlador;
 import vista.VentanaPrincipal;
 
 public class PrincipalApp {
@@ -21,6 +22,7 @@ public class PrincipalApp {
 		try {
 			VentanaPrincipal frame = new VentanaPrincipal();
 			frame.setVisible(true);
+			VentanaControlador ventanaControlador = new VentanaControlador(frame);
 			LoginControlador loginControlador = new LoginControlador(frame);
 			RegistroControlador registroControlador = new RegistroControlador(frame);
 			CombateControlador combateControlador = new CombateControlador(frame);
@@ -28,8 +30,11 @@ public class PrincipalApp {
 			MenuControlador menuControlador = new MenuControlador(frame, seleccionControlador);
 			DescripcionControlador descripcionControlador = new DescripcionControlador(frame);
 			AyudaControlador ayudaControlador = new AyudaControlador(frame);
+		
 		} catch (Exception e) {
-			JOptionPane.showMessageDialog(null, "No se puede conectar con la base de datos.\nArranca Docker y vuelve a abrir el juego.", "Error de conexión", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(null,
+					"No se puede conectar con la base de datos.\nArranca Docker y vuelve a abrir el juego.",
+					"Error de conexión", JOptionPane.ERROR_MESSAGE);
 			System.exit(0);
 			e.printStackTrace();
 		}

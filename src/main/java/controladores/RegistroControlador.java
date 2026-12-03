@@ -22,6 +22,7 @@ public class RegistroControlador implements ActionListener {
 
 		this.registroPanel.getBtnCrearCuenta().addActionListener(this);
 		this.registroPanel.getBtnVolver().addActionListener(this);
+		this.registroPanel.getPwdRepetirContrasena().addActionListener(this);
 
 	}
 
@@ -33,7 +34,8 @@ public class RegistroControlador implements ActionListener {
 			this.ventana.cambiarPantalla("LOGIN");
 		}
 
-		if (e.getSource() == this.registroPanel.getBtnCrearCuenta()) {
+		if (e.getSource() == this.registroPanel.getBtnCrearCuenta()
+				|| e.getSource() == this.registroPanel.getPwdRepetirContrasena()) {
 
 			String nombre = this.registroPanel.getTxtUsuario().getText().trim();
 			String contrasenia = new String(this.registroPanel.getPwdContrasena().getPassword());
