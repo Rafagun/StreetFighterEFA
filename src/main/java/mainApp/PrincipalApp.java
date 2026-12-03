@@ -15,6 +15,7 @@ import controladores.RutaControlador;
 import controladores.SeleccionControlador;
 import vista.RutaPanel;
 import controladores.VentanaControlador;
+import controladores.VictoriaControlador;
 import vista.VentanaPrincipal;
 
 public class PrincipalApp {
@@ -33,8 +34,9 @@ public class PrincipalApp {
 			MenuControlador menuControlador = new MenuControlador(frame, seleccionControlador);
 			DescripcionControlador descripcionControlador = new DescripcionControlador(frame);
 			AyudaControlador ayudaControlador = new AyudaControlador(frame);
+			VictoriaControlador victoriaControlador = new VictoriaControlador(frame);
 			combateControlador.setRutaControlador(rutaControlador);
-			
+			combateControlador.setVictoriaControlador(victoriaControlador);
 		
 		} catch (Exception e) {
 			JOptionPane.showMessageDialog(null,

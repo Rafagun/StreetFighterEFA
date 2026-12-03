@@ -182,7 +182,7 @@ public class BDDConnection {
 	}
 
 	public void insertarDesbloqueo(int id_Luchador, int id_Usuario ) {
-		// Eliminar victorias y derrotas del desbloqueo
+
 		String sentencia = "INSERT INTO DESBLOQUEO (Id_Luchador, Id_Usuario)" + "VALUES (?,?)";
 		try (PreparedStatement statement = connection.prepareStatement(sentencia)) {
 			statement.setInt(1, id_Luchador);
@@ -261,7 +261,6 @@ public class BDDConnection {
 			int filas = statement.executeUpdate();
 			connection.commit();
 
-			System.out.println("Fila insertada: " + filas);
 		} catch (SQLException e) {
 			e.printStackTrace();
 			try {
