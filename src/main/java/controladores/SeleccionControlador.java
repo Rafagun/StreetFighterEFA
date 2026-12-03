@@ -25,7 +25,7 @@ public class SeleccionControlador implements ActionListener {
 		this.ventana = ventana;
 		this.luchadorEscogido = null;
 		this.seleccionPanel = ventana.getSeleccionPanel();
-		this.indiceJugador=-1;
+		this.indiceJugador = -1;
 		for (JButton boton : this.seleccionPanel.getBtnLuchadores()) {
 			boton.addActionListener(this);
 		}
@@ -44,6 +44,7 @@ public class SeleccionControlador implements ActionListener {
 				this.seleccionPanel.getLblValorPotencia().setText(String.valueOf(luchadorEscogido.getPotencia()));
 				this.seleccionPanel.getLblValorVelocidad().setText(String.valueOf(luchadorEscogido.getVelocidad()));
 				this.seleccionPanel.getLblValorFisico().setText(String.valueOf(luchadorEscogido.getFisico()));
+				this.seleccionPanel.getLblNombreLuchador().setText(luchadorEscogido.getNombre());
 			}
 		}
 
@@ -55,16 +56,17 @@ public class SeleccionControlador implements ActionListener {
 				partida.seleccionarRivales();
 				this.ventana.cambiarPantalla("RUTA");
 			} else {
-				
+
 				if (partida.getJugador() == null) {
 					partida.setJugador(this.luchadorEscogido);
-					this.indiceJugador= partida.getTodosLuchadores().indexOf(this.luchadorEscogido);
+					this.indiceJugador = partida.getTodosLuchadores().indexOf(this.luchadorEscogido);
 					this.seleccionPanel.getLblTurno().setText("CPU");
 					this.luchadorEscogido = null;
 					this.seleccionPanel.getLblValorPotencia().setText("");
 					this.seleccionPanel.getLblValorVelocidad().setText("");
 					this.seleccionPanel.getLblValorFisico().setText("");
 					this.seleccionPanel.getBtnSeleccionar().setEnabled(false);
+					this.seleccionPanel.getLblNombreLuchador().setText("");
 					this.seleccionPanel.marcarBoton(-1, this.indiceJugador);
 
 				} else {
@@ -107,10 +109,17 @@ public class SeleccionControlador implements ActionListener {
 			Luchador luchador = todosLuchadores.get(i);
 			botones[i].setIcon(EstilosVista.redimensionarImagen(luchador.getRutaImagen(), 165, 180));
 			botones[i].setEnabled(partida.estaDisponible(luchador));
+			if (partida.estaDisponible(luchador)) {
+				botones[i].setToolTipText(luchador.getNombre());
+			} else {
+				botones[i].setToolTipText(luchador.getNombre() + " (bloqueado: derrótalo en el modo historia)");
+			}
 		}
+
 		this.seleccionPanel.getLblValorPotencia().setText("");
 		this.seleccionPanel.getLblValorVelocidad().setText("");
 		this.seleccionPanel.getLblValorFisico().setText("");
+		this.seleccionPanel.getLblNombreLuchador().setText("");
 		this.seleccionPanel.marcarBoton(-1, this.indiceJugador);
 		this.seleccionPanel.getBtnSeleccionar().setEnabled(false);
 

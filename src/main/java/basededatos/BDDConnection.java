@@ -37,6 +37,13 @@ public class BDDConnection {
 		return instance;
 	}
 
+	public void cerrarConexion() {
+		try {
+			connection.close();
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+	}
 	private Connection abrirConnection() throws Exception {
 		Connection connection = null;
 		Properties properties = new Properties();
