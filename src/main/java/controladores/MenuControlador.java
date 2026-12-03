@@ -27,13 +27,13 @@ public class MenuControlador implements ActionListener {
 		this.menuPanel.getBtnEnfrentamiento().addActionListener(this);
 		this.menuPanel.getBtnHistoria().addActionListener(this);
 		this.menuPanel.getBtnPersonajes().addActionListener(this);
-
+		this.menuPanel.getBtnCerrarSesion().addActionListener(this);
 	}
 
 	public void actionPerformed(ActionEvent e) {
 
 		if (e.getSource() == this.menuPanel.getBtnAyuda()) {
-			this.ventana.cambiarPantalla("AYUDA"); 
+			this.ventana.cambiarPantalla("AYUDA");
 		}
 
 		if (e.getSource() == this.menuPanel.getBtnEnfrentamiento()) {
@@ -54,8 +54,15 @@ public class MenuControlador implements ActionListener {
 
 		}
 
-		if (e.getSource() == this.menuPanel.getBtnPersonajes()) {			
+		if (e.getSource() == this.menuPanel.getBtnPersonajes()) {
 			this.ventana.cambiarPantalla("DESCRIPCION");
+		}
+
+		if (e.getSource() == this.menuPanel.getBtnCerrarSesion()) {
+			this.ventana.setUsuario(null);
+			this.ventana.setPartida(null);
+			this.ventana.getLoginPanel().limpiar();
+			this.ventana.cambiarPantalla("LOGIN");
 		}
 
 	}

@@ -16,6 +16,7 @@ import modelo.Combate;
 import modelo.LuchadorEnCombate;
 import modelo.Partida;
 import vista.CombatePanel;
+import vista.ConfirmarSalidaPanel;
 import vista.EstilosVista;
 import vista.ResultadoPanel;
 import vista.VentanaPrincipal;
@@ -24,6 +25,8 @@ public class CombateControlador implements ActionListener, KeyListener {
 	private VentanaPrincipal ventana;
 	private CombatePanel combatePanel;
 	private ResultadoPanel resultadoPanel;
+	private ConfirmarSalidaPanel confirmarSalidaPanel;
+	private VictoriaControlador victoriaControlador;
 	private Partida partida;
 	private Combate combate;
 	private Timer timer;
@@ -32,10 +35,12 @@ public class CombateControlador implements ActionListener, KeyListener {
 		return ventana;
 	}
 
-	public CombateControlador(VentanaPrincipal ventana) {
+	public CombateControlador(VentanaPrincipal ventana, VictoriaControlador victoriaControlador) {
 		this.ventana = ventana;
 		this.combatePanel = ventana.getCombatePanel();
 		this.resultadoPanel = combatePanel.getResultadoPanel();
+		this.confirmarSalidaPanel = combatePanel.getConfirmarSalidaPanel();
+		this.victoriaControlador = victoriaControlador;
 		this.partida = null;
 		this.combate = null;
 		this.timer = new Timer(20, this);
@@ -49,7 +54,9 @@ public class CombateControlador implements ActionListener, KeyListener {
 		this.combatePanel.getBtnDescansar().addActionListener(this);
 		this.combatePanel.getBtnVolver().addActionListener(this);
 		this.resultadoPanel.getBtnContinuar().addActionListener(this);
-		
+		this.confirmarSalidaPanel.getBtnSi().addActionListener(this);
+		this.confirmarSalidaPanel.getBtnNo().addActionListener(this);
+
 		this.combatePanel.addKeyListener(this);
 		this.combatePanel.setFocusable(true);
 		this.combatePanel.getBtnAtacar().addKeyListener(this);
@@ -60,15 +67,17 @@ public class CombateControlador implements ActionListener, KeyListener {
 	public void prepararCombate() {
 		timer.stop();
 		resultadoPanel.setVisible(false);
+		confirmarSalidaPanel.setVisible(false);
 		partida = ventana.getPartida();
 		combate = partida.getCombate();
 		String nombreJugador = combate.getJugador().getLuchador().getNombre();
 		String nombreCPU = combate.getCpu().getLuchador().getNombre();
 
-		combatePanel.getLblImagenJugador().setIcon(new ImageIcon(getClass()
-				.getResource("/gif/" + nombreJugador + "/inicio.gif")));
-		combatePanel.getLblImagenCpu().setIcon(new ImageIcon(getClass()
-				.getResource("/gif/" + nombreCPU + "/inicio.gif")));
+		combatePanel.getBtnVolver().setEnabled(true);
+		combatePanel.getLblImagenJugador()
+				.setIcon(new ImageIcon(getClass().getResource("/gif/" + nombreJugador + "/inicio.gif")));
+		combatePanel.getLblImagenCpu()
+				.setIcon(new ImageIcon(getClass().getResource("/gif/" + nombreCPU + "/inicio.gif")));
 
 		combatePanel.getLblNombreJugador().setText(nombreJugador);
 		combatePanel.getLblNombreCpu().setText(nombreCPU);
@@ -100,8 +109,7 @@ public class CombateControlador implements ActionListener, KeyListener {
 		combatePanel.getBtnAtacar().setEnabled(true);
 		combatePanel.getBtnDefender().setEnabled(true);
 		combatePanel.getBtnDescansar().setEnabled(true);
-		
-		
+
 		combatePanel.requestFocusInWindow();
 	}
 
@@ -203,10 +211,11 @@ public class CombateControlador implements ActionListener, KeyListener {
 								e1.printStackTrace();
 							}
 						}
+						victoriaControlador.prepararVictoria();
 						ventana.cambiarPantalla("VICTORIA");
 					}
 				}
-				
+
 			} else {
 				ventana.cambiarPantalla("MENU");
 			}
@@ -215,7 +224,26 @@ public class CombateControlador implements ActionListener, KeyListener {
 
 		if (e.getSource() == combatePanel.getBtnVolver()) {
 			timer.stop();
+			confirmarSalidaPanel.setVisible(true);
+			combatePanel.getBtnAtacar().setEnabled(false);
+			combatePanel.getBtnDefender().setEnabled(false);
+			combatePanel.getBtnDescansar().setEnabled(false);
+			return;
+		}
+
+		if (e.getSource() == confirmarSalidaPanel.getBtnNo()) {
+			confirmarSalidaPanel.setVisible(false);
+			if (!resultadoPanel.isVisible()) {
+				timer.start();
+			}
+			combatePanel.requestFocusInWindow();
+			return;
+		}
+
+		if (e.getSource() == confirmarSalidaPanel.getBtnSi()) {
+			confirmarSalidaPanel.setVisible(false);
 			resultadoPanel.setVisible(false);
+			ventana.setPartida(null);
 			ventana.cambiarPantalla("MENU");
 			return;
 		}
@@ -296,6 +324,7 @@ public class CombateControlador implements ActionListener, KeyListener {
 			}
 		}
 
+		combatePanel.getBtnVolver().setEnabled(false);
 		resultadoPanel.setVisible(true);
 		resultadoPanel.getBtnContinuar().requestFocusInWindow();
 	}
@@ -376,12 +405,12 @@ public class CombateControlador implements ActionListener, KeyListener {
 
 		String nombreJugador = jugador.getLuchador().getNombre();
 		String nombreCpu = cpu.getLuchador().getNombre();
-		combatePanel.getLblImagenJugador().setIcon(new ImageIcon(getClass()
-				.getResource("/gif/" + nombreJugador + "/" + gifJugador + ".gif")));
+		combatePanel.getLblImagenJugador()
+				.setIcon(new ImageIcon(getClass().getResource("/gif/" + nombreJugador + "/" + gifJugador + ".gif")));
 		combatePanel.getLblAccionJugador().setText(nombreJugador + " " + mensajeJugador);
 
-		combatePanel.getLblImagenCpu().setIcon(new ImageIcon(getClass()
-				.getResource("/gif/" + nombreCpu + "/" + gifCpu + ".gif")));
+		combatePanel.getLblImagenCpu()
+				.setIcon(new ImageIcon(getClass().getResource("/gif/" + nombreCpu + "/" + gifCpu + ".gif")));
 		combatePanel.getLblAccionCpu().setText(nombreCpu + " " + mensajeCpu);
 
 		if (!combate.haTerminado()) {

@@ -42,6 +42,7 @@ public class CombatePanel extends JPanel {
 	private JLabel lblAccionJugador;
 	private JLabel lblAccionCpu;
 	private ResultadoPanel resultadoPanel;
+	private ConfirmarSalidaPanel confirmarSalidaPanel;
 
 	public CombatePanel() {
 		setLayout(null);
@@ -49,6 +50,9 @@ public class CombatePanel extends JPanel {
 
 		resultadoPanel = new ResultadoPanel();
 		add(resultadoPanel);
+		
+		confirmarSalidaPanel = new ConfirmarSalidaPanel();
+		add(confirmarSalidaPanel);
 
 		barVidaJugador = crearBarraVida(90, 30);
 		barVidaJugador.setComponentOrientation(ComponentOrientation.RIGHT_TO_LEFT);
@@ -288,4 +292,10 @@ public class CombatePanel extends JPanel {
 	public ResultadoPanel getResultadoPanel() {
 		return resultadoPanel;
 	}
+
+	public ConfirmarSalidaPanel getConfirmarSalidaPanel() {
+		return confirmarSalidaPanel;
+	}
+	
+	
 }

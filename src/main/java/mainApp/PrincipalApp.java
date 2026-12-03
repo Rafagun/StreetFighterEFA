@@ -1,5 +1,7 @@
 package mainApp;
 
+import javax.swing.JOptionPane;
+
 import com.formdev.flatlaf.FlatDarkLaf;
 
 import basededatos.BDDConnection;
@@ -12,6 +14,7 @@ import controladores.RegistroControlador;
 import controladores.RutaControlador;
 import controladores.SeleccionControlador;
 import vista.RutaPanel;
+import controladores.VentanaControlador;
 import vista.VentanaPrincipal;
 
 public class PrincipalApp {
@@ -21,6 +24,7 @@ public class PrincipalApp {
 		try {
 			VentanaPrincipal frame = new VentanaPrincipal();
 			frame.setVisible(true);
+			VentanaControlador ventanaControlador = new VentanaControlador(frame);
 			LoginControlador loginControlador = new LoginControlador(frame);
 			RegistroControlador registroControlador = new RegistroControlador(frame);
 			CombateControlador combateControlador = new CombateControlador(frame);
@@ -31,7 +35,12 @@ public class PrincipalApp {
 			AyudaControlador ayudaControlador = new AyudaControlador(frame);
 			combateControlador.setRutaControlador(rutaControlador);
 			
+		
 		} catch (Exception e) {
+			JOptionPane.showMessageDialog(null,
+					"No se puede conectar con la base de datos.\nArranca Docker y vuelve a abrir el juego.",
+					"Error de conexión", JOptionPane.ERROR_MESSAGE);
+			System.exit(0);
 			e.printStackTrace();
 		}
 	}
