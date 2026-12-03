@@ -1,11 +1,50 @@
 package mainApp;
 
+import javax.swing.JOptionPane;
+
+import com.formdev.flatlaf.FlatDarkLaf;
+
+import basededatos.BDDConnection;
+import controladores.AyudaControlador;
+import controladores.CombateControlador;
+import controladores.DescripcionControlador;
+import controladores.LoginControlador;
+import controladores.MenuControlador;
+import controladores.RegistroControlador;
+import controladores.RutaControlador;
+import controladores.SeleccionControlador;
+import vista.RutaPanel;
+import controladores.VentanaControlador;
+import controladores.VictoriaControlador;
+import vista.VentanaPrincipal;
+
 public class PrincipalApp {
-	
-	
-	public static void main (String [] args) {
+
+	public static void main(String[] args) {
+		FlatDarkLaf.setup();
+		try {
+			VentanaPrincipal frame = new VentanaPrincipal();
+			frame.setVisible(true);
+			VentanaControlador ventanaControlador = new VentanaControlador(frame);
+			LoginControlador loginControlador = new LoginControlador(frame);
+			RegistroControlador registroControlador = new RegistroControlador(frame);
+			CombateControlador combateControlador = new CombateControlador(frame);
+			RutaControlador rutaControlador = new RutaControlador(frame, combateControlador);
+			SeleccionControlador seleccionControlador = new SeleccionControlador(frame, combateControlador,rutaControlador);
+			MenuControlador menuControlador = new MenuControlador(frame, seleccionControlador);
+			DescripcionControlador descripcionControlador = new DescripcionControlador(frame);
+			AyudaControlador ayudaControlador = new AyudaControlador(frame);
+			VictoriaControlador victoriaControlador = new VictoriaControlador(frame);
+			combateControlador.setRutaControlador(rutaControlador);
+			combateControlador.setVictoriaControlador(victoriaControlador);
 		
+		} catch (Exception e) {
+			JOptionPane.showMessageDialog(null,
+					"No se puede conectar con la base de datos.\nArranca Docker y vuelve a abrir el juego.",
+					"Error de conexión", JOptionPane.ERROR_MESSAGE);
+			System.exit(0);
+			e.printStackTrace();
+		}
 	}
-	
 
 }
