@@ -115,16 +115,17 @@ public class Partida {
 		try {
 			BDDConnection.getInstance().actualizarDerrotas(usuario);
 		} catch (Exception e) {
-			// TODO Auto-generated catch block
+			
 			e.printStackTrace();
 		}
+		
 		ronda = 0;
 
 	}
 
 	public boolean haTerminado() {
 
-		if (ronda == rivales.size()) {
+		if (ronda == rivales.size() || ronda == 0) {
 			return true;
 
 		}

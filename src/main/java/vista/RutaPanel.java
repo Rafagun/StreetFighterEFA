@@ -1,13 +1,18 @@
 package vista;
 
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.Graphics;
+import java.awt.Insets;
+
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
+import javax.swing.border.Border;
 import javax.swing.border.LineBorder;
 
 public class RutaPanel extends JPanel {
@@ -35,11 +40,14 @@ public class RutaPanel extends JPanel {
 
 		lblJugador = new JLabel();
 		lblJugador.setBounds(650, 80, 200, 200);
-		lblJugador.setBorder(new LineBorder(Color.yellow));
+		lblJugador.setBorder(new LineBorder(Color.yellow,3));
 		add(lblJugador);
 
 		lblNombreJugador = new JLabel("", SwingConstants.CENTER);
 		lblNombreJugador.setForeground(EstilosVista.BLANCO);
+		lblNombreJugador.setOpaque(true);
+		lblNombreJugador.setBackground(EstilosVista.AZUL_OSCURO);
+		lblNombreJugador.setBorder(new LineBorder(EstilosVista.AMARILLO,2));
 		lblNombreJugador.setFont(EstilosVista.FUENTE_TEXTO_NEGRITA);
 		lblNombreJugador.setBounds(550, 285, 400, 30);
 		add(lblNombreJugador);
@@ -59,10 +67,14 @@ public class RutaPanel extends JPanel {
 			}
 			lblRivales[i] = new JLabel();
 			lblRivales[i].setBounds(x, y, tam, tam);
+			lblRivales[i].setBorder(new LineBorder(EstilosVista.NEGRO,3));
 			add(lblRivales[i]);
 
 			lblNombresRivales[i] = new JLabel("", SwingConstants.CENTER);
 			lblNombresRivales[i].setForeground(EstilosVista.BLANCO);
+			lblNombresRivales[i].setOpaque(true);
+			lblNombresRivales[i].setBackground(EstilosVista.AZUL_OSCURO);
+			lblNombresRivales[i].setBorder(new LineBorder(EstilosVista.AMARILLO,2));
 			lblNombresRivales[i].setFont(EstilosVista.FUENTE_TEXTO);
 			lblNombresRivales[i].setBounds(x, y + tam + 5, tam, 25);
 			add(lblNombresRivales[i]);
@@ -105,4 +117,14 @@ public class RutaPanel extends JPanel {
 	public JButton getBtnSiguiente() {
 		return btnSiguiente;
 	}
+
+	public JLabel[] getLblFlechas() {
+		return lblFlechas;
+	}
+
+	public void setLblFlechas(JLabel[] lblFlechas) {
+		this.lblFlechas = lblFlechas;
+	}
+	
+	
 }

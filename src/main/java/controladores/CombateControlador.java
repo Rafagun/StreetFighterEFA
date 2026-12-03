@@ -27,7 +27,7 @@ public class CombateControlador implements ActionListener, KeyListener {
 	private Partida partida;
 	private Combate combate;
 	private Timer timer;
-
+	private RutaControlador rutaControlador;
 	public VentanaPrincipal getVentana() {
 		return ventana;
 	}
@@ -189,6 +189,7 @@ public class CombateControlador implements ActionListener, KeyListener {
 			resultadoPanel.setVisible(false);
 			if (partida.isModoHistoria()) {
 				if (!partida.haTerminado()) {
+					rutaControlador.avanzarRuta();
 					ventana.cambiarPantalla("RUTA");
 				} else {
 					if (partida.getRonda() == 0) {
@@ -196,7 +197,7 @@ public class CombateControlador implements ActionListener, KeyListener {
 					} else {
 						if (partida.isHayPremio()) {
 							try {
-								BDDConnection.getInstance().insertarDesbloqueo(ventana.getUsuario().getIdUsuario(), partida.getPremio().getId_Luchador());
+								BDDConnection.getInstance().insertarDesbloqueo(partida.getPremio().getId_Luchador(), ventana.getUsuario().getIdUsuario());
 							} catch (Exception e1) {
 								e1.printStackTrace();
 							}
@@ -388,4 +389,14 @@ public class CombateControlador implements ActionListener, KeyListener {
 
 		timer.start();
 	}
+
+	public RutaControlador getRutaControlador() {
+		return rutaControlador;
+	}
+
+	public void setRutaControlador(RutaControlador rutaControlador) {
+		this.rutaControlador = rutaControlador;
+	}
+	
+	
 }

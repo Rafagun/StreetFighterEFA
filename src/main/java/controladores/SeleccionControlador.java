@@ -18,8 +18,9 @@ public class SeleccionControlador implements ActionListener {
 	private VentanaPrincipal ventana;
 	private Luchador luchadorEscogido;
 	private CombateControlador combateControlador;
+	private RutaControlador rutaControlador;
 
-	public SeleccionControlador(VentanaPrincipal ventana, CombateControlador combateControlador) {
+	public SeleccionControlador(VentanaPrincipal ventana, CombateControlador combateControlador, RutaControlador rutaControlador) {
 
 		this.ventana = ventana;
 		this.luchadorEscogido = null;
@@ -30,6 +31,7 @@ public class SeleccionControlador implements ActionListener {
 		this.seleccionPanel.getBtnSeleccionar().addActionListener(this);
 		this.seleccionPanel.getBtnVolver().addActionListener(this);
 		this.combateControlador = combateControlador;
+		this.rutaControlador = rutaControlador;
 	}
 
 	public void actionPerformed(ActionEvent e) {
@@ -51,6 +53,7 @@ public class SeleccionControlador implements ActionListener {
 			if (partida.isModoHistoria()) {
 				partida.setJugador(this.luchadorEscogido);
 				partida.seleccionarRivales();
+				rutaControlador.prepararRuta();
 				this.ventana.cambiarPantalla("RUTA");
 			} else {
 				
