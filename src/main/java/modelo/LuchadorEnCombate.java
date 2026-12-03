@@ -94,22 +94,6 @@ public class LuchadorEnCombate {
 	public void setDanioTotal(int danioTotal) {
 		this.danioTotal = danioTotal;
 	}
-	
-	public int getAtaques() {
-		return ataquesAcertados;
-	}
-
-	public void setAtaques(int ataques) {
-		this.ataquesAcertados = ataques;
-	}
-
-	public int getDefensas() {
-		return defensasAcertadas;
-	}
-
-	public void setDefensas(int defensas) {
-		this.defensasAcertadas = defensas;
-	}
 
 	public int getDescansos() {
 		return descansos;

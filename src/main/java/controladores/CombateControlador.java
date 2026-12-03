@@ -1,0 +1,374 @@
+package controladores;
+
+import java.awt.Color;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
+
+import javax.swing.ImageIcon;
+import javax.swing.JLabel;
+import javax.swing.JProgressBar;
+import javax.swing.Timer;
+
+import modelo.Combate;
+import modelo.LuchadorEnCombate;
+import modelo.Partida;
+import vista.CombatePanel;
+import vista.EstilosVista;
+import vista.ResultadoPanel;
+import vista.VentanaPrincipal;
+
+public class CombateControlador implements ActionListener, KeyListener {
+	private VentanaPrincipal ventana;
+	private CombatePanel combatePanel;
+	private ResultadoPanel resultadoPanel;
+	private Partida partida;
+	private Combate combate;
+	private Timer timer;
+
+	public VentanaPrincipal getVentana() {
+		return ventana;
+	}
+
+	public CombateControlador(VentanaPrincipal ventana) {
+		this.ventana = ventana;
+		this.combatePanel = ventana.getCombatePanel();
+		this.resultadoPanel = combatePanel.getResultadoPanel();
+		this.partida = null;
+		this.combate = null;
+		this.timer = new Timer(20, this);
+
+		implementarListeners();
+	}
+
+	private void implementarListeners() {
+		this.combatePanel.getBtnAtacar().addActionListener(this);
+		this.combatePanel.getBtnDefender().addActionListener(this);
+		this.combatePanel.getBtnDescansar().addActionListener(this);
+		this.combatePanel.getBtnVolver().addActionListener(this);
+		this.resultadoPanel.getBtnContinuar().addActionListener(this);
+		
+		this.combatePanel.addKeyListener(this);
+		this.combatePanel.setFocusable(true);
+		this.combatePanel.getBtnAtacar().addKeyListener(this);
+		this.combatePanel.getBtnDefender().addKeyListener(this);
+		this.combatePanel.getBtnDescansar().addKeyListener(this);
+	}
+
+	public void prepararCombate() {
+		timer.stop();
+		resultadoPanel.setVisible(false);
+		partida = ventana.getPartida();
+		combate = partida.getCombate();
+		String nombreJugador = combate.getJugador().getLuchador().getNombre();
+		String nombreCPU = combate.getCpu().getLuchador().getNombre();
+
+		combatePanel.getLblImagenJugador().setIcon(new ImageIcon(getClass()
+				.getResource("/gif/" + nombreJugador + "/inicio.gif")));
+		combatePanel.getLblImagenCpu().setIcon(new ImageIcon(getClass()
+				.getResource("/gif/" + nombreCPU + "/inicio.gif")));
+
+		combatePanel.getLblNombreJugador().setText(nombreJugador);
+		combatePanel.getLblNombreCpu().setText(nombreCPU);
+
+		combatePanel.getLblAccionJugador().setText("");
+		combatePanel.getLblAccionCpu().setText("");
+
+		combatePanel.getLblCansancioJugador().setText(String.valueOf(100));
+		combatePanel.getLblCansancioCpu().setText(String.valueOf(100));
+
+		combatePanel.getBarCansancioJugador().setValue(100);
+		combatePanel.getBarCansancioCpu().setValue(100);
+
+		combatePanel.getLblVidaJugador().setText(String.valueOf(100));
+		combatePanel.getLblVidaCpu().setText(String.valueOf(100));
+
+		combatePanel.getBarVidaJugador().setValue(100);
+		combatePanel.getBarVidaCpu().setValue(100);
+
+		combatePanel.getLblRonda().setText(String.valueOf(partida.getRonda() + 1));
+
+		combatePanel.getLblKO().setForeground(EstilosVista.AMARILLO);
+
+		combatePanel.getBarVidaJugador().setForeground(EstilosVista.AZUL);
+		combatePanel.getBarVidaCpu().setForeground(EstilosVista.AZUL);
+		combatePanel.getBarCansancioJugador().setForeground(EstilosVista.BLANCO);
+		combatePanel.getBarCansancioCpu().setForeground(EstilosVista.BLANCO);
+
+		combatePanel.getBtnAtacar().setEnabled(true);
+		combatePanel.getBtnDefender().setEnabled(true);
+		combatePanel.getBtnDescansar().setEnabled(true);
+		
+		
+		combatePanel.requestFocusInWindow();
+	}
+
+	public CombatePanel getCombatePanel() {
+		return combatePanel;
+	}
+
+	public void setCombatePanel(CombatePanel combatePanel) {
+		this.combatePanel = combatePanel;
+	}
+
+	public Partida getPartida() {
+		return partida;
+	}
+
+	public void setPartida(Partida partida) {
+		this.partida = partida;
+	}
+
+	public Combate getCombate() {
+		return combate;
+	}
+
+	public void setCombate(Combate combate) {
+		this.combate = combate;
+	}
+
+	public void setVentana(VentanaPrincipal ventana) {
+		this.ventana = ventana;
+	}
+
+	@Override
+	public void keyTyped(KeyEvent e) {
+
+	}
+
+	@Override
+	public void keyPressed(KeyEvent e) {
+		if (e.getKeyCode() == KeyEvent.VK_Q) {
+			combatePanel.getBtnAtacar().doClick();
+			return;
+		}
+		if (e.getKeyCode() == KeyEvent.VK_W) {
+			combatePanel.getBtnDefender().doClick();
+			return;
+		}
+		if (e.getKeyCode() == KeyEvent.VK_E) {
+			combatePanel.getBtnDescansar().doClick();
+			return;
+		}
+	}
+
+	@Override
+	public void keyReleased(KeyEvent e) {
+
+	}
+
+	@Override
+	public void actionPerformed(ActionEvent e) {
+		if (e.getSource() == timer) {
+			LuchadorEnCombate jugador = combate.getJugador();
+			LuchadorEnCombate cpu = combate.getCpu();
+			boolean vidaJugador = moverBarra(combatePanel.getBarVidaJugador(), combatePanel.getLblVidaJugador(),
+					Math.max(0, jugador.getVida()), EstilosVista.AZUL);
+			boolean vidaCpu = moverBarra(combatePanel.getBarVidaCpu(), combatePanel.getLblVidaCpu(),
+					Math.max(0, cpu.getVida()), EstilosVista.AZUL);
+			boolean cansancioJugador = moverBarra(combatePanel.getBarCansancioJugador(),
+					combatePanel.getLblCansancioJugador(), jugador.getCansancio(), EstilosVista.BLANCO);
+			boolean cansancioCpu = moverBarra(combatePanel.getBarCansancioCpu(), combatePanel.getLblCansancioCpu(),
+					cpu.getCansancio(), EstilosVista.BLANCO);
+			if (!vidaJugador && !vidaCpu && !cansancioJugador && !cansancioCpu) {
+				timer.stop();
+				if (combate.haTerminado()) {
+					mostrarResultado();
+				} else {
+					combatePanel.getBtnAtacar().setEnabled(true);
+					combatePanel.getBtnDefender().setEnabled(true);
+					combatePanel.getBtnDescansar().setEnabled(true);
+				}
+			}
+			return;
+		}
+
+		if (e.getSource() == resultadoPanel.getBtnContinuar()) {
+			resultadoPanel.setVisible(false);
+			if (partida.isModoHistoria()) {
+				ventana.cambiarPantalla("RUTA");
+			} else {
+				ventana.cambiarPantalla("MENU");
+			}
+			return;
+		}
+
+		if (e.getSource() == combatePanel.getBtnVolver()) {
+			timer.stop();
+			resultadoPanel.setVisible(false);
+			ventana.cambiarPantalla("MENU");
+			return;
+		}
+
+		if (e.getSource() == combatePanel.getBtnAtacar()) {
+			String accionJugador = Combate.ATAQUE;
+			String accionCpu = combate.elegirAccionCpu();
+			combate.hacerTurno(accionJugador, accionCpu);
+			actualizarPanel(accionJugador, accionCpu);
+			return;
+		}
+
+		if (e.getSource() == combatePanel.getBtnDefender()) {
+			String accionJugador = Combate.DEFENSA;
+			String accionCpu = combate.elegirAccionCpu();
+			combate.hacerTurno(accionJugador, accionCpu);
+			actualizarPanel(accionJugador, accionCpu);
+			return;
+		}
+
+		if (e.getSource() == combatePanel.getBtnDescansar()) {
+			String accionJugador = Combate.DESCANSO;
+			String accionCpu = combate.elegirAccionCpu();
+			combate.hacerTurno(accionJugador, accionCpu);
+			actualizarPanel(accionJugador, accionCpu);
+			return;
+		}
+	}
+
+	private void mostrarResultado() {
+		LuchadorEnCombate jugador = combate.getJugador();
+		LuchadorEnCombate cpu = combate.getCpu();
+		String nombreJugador = jugador.getLuchador().getNombre();
+		String nombreCpu = cpu.getLuchador().getNombre();
+
+		if (combate.ganaJugador()) {
+			partida.registrarVictoria();
+			resultadoPanel.getLblResultado().setText("¡VICTORIA!");
+			resultadoPanel.getLblResultado().setForeground(EstilosVista.AMARILLO);
+			resultadoPanel.getLblSubtitulo()
+					.setText(nombreJugador + " derrota a " + nombreCpu + " en " + combate.getTurno() + " turnos");
+		} else {
+			partida.registrarDerrota();
+			resultadoPanel.getLblResultado().setText("DERROTA");
+			resultadoPanel.getLblResultado().setForeground(EstilosVista.ROJO_ERROR);
+			resultadoPanel.getLblSubtitulo()
+					.setText(nombreCpu + " derrota a " + nombreJugador + " en " + combate.getTurno() + " turnos");
+		}
+
+		resultadoPanel.getLblNombreJugador().setText(nombreJugador);
+		resultadoPanel.getLblNombreCpu().setText(nombreCpu);
+
+		int[] datosJugador = { Math.max(0, jugador.getVida()), jugador.getDanioTotal(), jugador.getDanioRepelido(),
+				jugador.getAtaquesAcertados(), jugador.getAtaquesFallidos(), jugador.getDefensasAcertadas(),
+				jugador.getDefensasFallidas(), jugador.getDescansos() };
+		int[] datosCpu = { Math.max(0, cpu.getVida()), cpu.getDanioTotal(), cpu.getDanioRepelido(),
+				cpu.getAtaquesAcertados(), cpu.getAtaquesFallidos(), cpu.getDefensasAcertadas(),
+				cpu.getDefensasFallidas(), cpu.getDescansos() };
+
+		JLabel[] valoresJugador = resultadoPanel.getLblValoresJugador();
+		JLabel[] valoresCpu = resultadoPanel.getLblValoresCpu();
+		for (int i = 0; i < valoresJugador.length; i++) {
+			valoresJugador[i].setText(String.valueOf(datosJugador[i]));
+			valoresCpu[i].setText(String.valueOf(datosCpu[i]));
+			valoresJugador[i].setForeground(EstilosVista.BLANCO);
+			valoresCpu[i].setForeground(EstilosVista.BLANCO);
+
+			if (i != 7 && datosJugador[i] != datosCpu[i]) {
+				boolean mejorJugador = datosJugador[i] > datosCpu[i];
+				if (i == 4 || i == 6) {
+					mejorJugador = !mejorJugador;
+				}
+				if (mejorJugador) {
+					valoresJugador[i].setForeground(EstilosVista.VERDE);
+				} else {
+					valoresCpu[i].setForeground(EstilosVista.VERDE);
+				}
+			}
+		}
+
+		resultadoPanel.setVisible(true);
+		resultadoPanel.getBtnContinuar().requestFocusInWindow();
+	}
+
+	private boolean moverBarra(JProgressBar barra, JLabel etiqueta, int objetivo, Color colorNormal) {
+		int valor = barra.getValue();
+		if (valor < objetivo) {
+			valor++;
+		} else if (valor > objetivo) {
+			valor--;
+		}
+		barra.setValue(valor);
+		etiqueta.setText(String.valueOf(valor));
+		if (valor < 30) {
+			barra.setForeground(EstilosVista.ROJO);
+		} else {
+			barra.setForeground(colorNormal);
+		}
+		return valor != objetivo;
+	}
+
+	private void actualizarPanel(String accionJugador, String accionCpu) {
+		LuchadorEnCombate jugador = combate.getJugador();
+		LuchadorEnCombate cpu = combate.getCpu();
+
+		combatePanel.getBtnAtacar().setEnabled(false);
+		combatePanel.getBtnDefender().setEnabled(false);
+		combatePanel.getBtnDescansar().setEnabled(false);
+
+		String gifJugador = "inicio";
+		String mensajeJugador = "";
+		if (jugador.getVida() <= 0) {
+			gifJugador = "muerte";
+			mensajeJugador = "HA MUERTO!!!";
+		} else if (!jugador.isHaFallado()) {
+			if (accionJugador.equals(Combate.ATAQUE)) {
+				gifJugador = "ataque";
+				mensajeJugador = "ATACA!";
+			} else if (accionJugador.equals(Combate.DEFENSA)) {
+				gifJugador = "defensa";
+				mensajeJugador = "SE CUBRE!";
+			} else if (accionJugador.equals(Combate.DESCANSO)) {
+				gifJugador = "descanso";
+				mensajeJugador = "Descansa!";
+			}
+		} else {
+			gifJugador = "fallo";
+			mensajeJugador = "ESTÁ SIN FUERZAS!";
+		}
+
+		String gifCpu = "inicio";
+		String mensajeCpu = "";
+		if (cpu.getVida() <= 0) {
+			gifCpu = "muerte";
+			mensajeCpu = "HA MUERTO!!!";
+		} else if (!cpu.isHaFallado()) {
+			if (accionCpu.equals(Combate.ATAQUE)) {
+				gifCpu = "ataque";
+				mensajeCpu = "ATACA!";
+			} else if (accionCpu.equals(Combate.DEFENSA)) {
+				gifCpu = "defensa";
+				mensajeCpu = "SE CUBRE!";
+			} else if (accionCpu.equals(Combate.DESCANSO)) {
+				gifCpu = "descanso";
+				mensajeCpu = "Descansa!";
+			}
+		} else {
+			gifCpu = "fallo";
+			mensajeCpu = "ESTÁ SIN FUERZAS!";
+		}
+
+		if (jugador.getVida() > 0 && cpu.getVida() <= 0) {
+			gifJugador = "victoria";
+		}
+		if (cpu.getVida() > 0 && jugador.getVida() <= 0) {
+			gifCpu = "victoria";
+		}
+
+		String nombreJugador = jugador.getLuchador().getNombre();
+		String nombreCpu = cpu.getLuchador().getNombre();
+		combatePanel.getLblImagenJugador().setIcon(new ImageIcon(getClass()
+				.getResource("/gif/" + nombreJugador + "/" + gifJugador + ".gif")));
+		combatePanel.getLblAccionJugador().setText(nombreJugador + " " + mensajeJugador);
+
+		combatePanel.getLblImagenCpu().setIcon(new ImageIcon(getClass()
+				.getResource("/gif/" + nombreCpu + "/" + gifCpu + ".gif")));
+		combatePanel.getLblAccionCpu().setText(nombreCpu + " " + mensajeCpu);
+
+		if (!combate.haTerminado()) {
+			combatePanel.getLblRonda().setText(String.valueOf(combate.getTurno() + 1));
+		}
+
+		timer.start();
+	}
+}

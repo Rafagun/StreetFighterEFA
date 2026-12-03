@@ -4,6 +4,7 @@ import com.formdev.flatlaf.FlatDarkLaf;
 
 import basededatos.BDDConnection;
 import controladores.AyudaControlador;
+import controladores.CombateControlador;
 import controladores.DescripcionControlador;
 import controladores.LoginControlador;
 import controladores.MenuControlador;
@@ -20,7 +21,8 @@ public class PrincipalApp {
 			frame.setVisible(true);
 			LoginControlador loginControlador = new LoginControlador(frame);
 			RegistroControlador registroControlador = new RegistroControlador(frame);
-			SeleccionControlador seleccionControlador = new SeleccionControlador(frame);
+			CombateControlador combateControlador = new CombateControlador(frame);
+			SeleccionControlador seleccionControlador = new SeleccionControlador(frame, combateControlador);
 			MenuControlador menuControlador = new MenuControlador(frame, seleccionControlador);
 			DescripcionControlador descripcionControlador = new DescripcionControlador(frame);
 			AyudaControlador ayudaControlador = new AyudaControlador(frame);
