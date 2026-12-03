@@ -26,6 +26,7 @@ public class CombateControlador implements ActionListener, KeyListener {
 	private CombatePanel combatePanel;
 	private ResultadoPanel resultadoPanel;
 	private ConfirmarSalidaPanel confirmarSalidaPanel;
+	private VictoriaControlador victoriaControlador;
 	private Partida partida;
 	private Combate combate;
 	private Timer timer;
@@ -34,11 +35,12 @@ public class CombateControlador implements ActionListener, KeyListener {
 		return ventana;
 	}
 
-	public CombateControlador(VentanaPrincipal ventana) {
+	public CombateControlador(VentanaPrincipal ventana, VictoriaControlador victoriaControlador) {
 		this.ventana = ventana;
 		this.combatePanel = ventana.getCombatePanel();
 		this.resultadoPanel = combatePanel.getResultadoPanel();
 		this.confirmarSalidaPanel = combatePanel.getConfirmarSalidaPanel();
+		this.victoriaControlador = victoriaControlador;
 		this.partida = null;
 		this.combate = null;
 		this.timer = new Timer(20, this);
@@ -208,6 +210,7 @@ public class CombateControlador implements ActionListener, KeyListener {
 								e1.printStackTrace();
 							}
 						}
+						victoriaControlador.prepararVictoria();
 						ventana.cambiarPantalla("VICTORIA");
 					}
 				}

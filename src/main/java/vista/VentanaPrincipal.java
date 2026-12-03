@@ -26,6 +26,7 @@ public class VentanaPrincipal extends JFrame {
 	private Usuario usuario;
 	private Partida partida;
 	private ResultadoPanel resultadoPanel;
+	private VictoriaPanel victoriaPanel;
 
 	public VentanaPrincipal() {
 		setIconImage(Toolkit.getDefaultToolkit().getImage(getClass().getResource("/img/icono_logo.png")));
@@ -63,6 +64,8 @@ public class VentanaPrincipal extends JFrame {
 		ayudaPanel = new AyudaPanel();
 		contentPane.add(ayudaPanel, "AYUDA");
 		
+		victoriaPanel = new VictoriaPanel();
+		contentPane.add(victoriaPanel, "VICTORIA");
 
 		cambiarPantalla("LOGIN");
 
@@ -151,6 +154,14 @@ public class VentanaPrincipal extends JFrame {
 
 	public void setAyudaPanel(AyudaPanel ayudaPanel) {
 		this.ayudaPanel = ayudaPanel;
+	}
+
+	public VictoriaPanel getVictoriaPanel() {
+		return victoriaPanel;
+	}
+
+	public void setVictoriaPanel(VictoriaPanel victoriaPanel) {
+		this.victoriaPanel = victoriaPanel;
 	}
 
 }
