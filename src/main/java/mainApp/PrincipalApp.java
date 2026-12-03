@@ -11,7 +11,9 @@ import controladores.DescripcionControlador;
 import controladores.LoginControlador;
 import controladores.MenuControlador;
 import controladores.RegistroControlador;
+import controladores.RutaControlador;
 import controladores.SeleccionControlador;
+import vista.RutaPanel;
 import controladores.VentanaControlador;
 import vista.VentanaPrincipal;
 
@@ -26,10 +28,13 @@ public class PrincipalApp {
 			LoginControlador loginControlador = new LoginControlador(frame);
 			RegistroControlador registroControlador = new RegistroControlador(frame);
 			CombateControlador combateControlador = new CombateControlador(frame);
-			SeleccionControlador seleccionControlador = new SeleccionControlador(frame, combateControlador);
+			RutaControlador rutaControlador = new RutaControlador(frame, combateControlador);
+			SeleccionControlador seleccionControlador = new SeleccionControlador(frame, combateControlador,rutaControlador);
 			MenuControlador menuControlador = new MenuControlador(frame, seleccionControlador);
 			DescripcionControlador descripcionControlador = new DescripcionControlador(frame);
 			AyudaControlador ayudaControlador = new AyudaControlador(frame);
+			combateControlador.setRutaControlador(rutaControlador);
+			
 		
 		} catch (Exception e) {
 			JOptionPane.showMessageDialog(null,
