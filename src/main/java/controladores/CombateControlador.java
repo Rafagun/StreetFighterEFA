@@ -11,6 +11,7 @@ import javax.swing.JLabel;
 import javax.swing.JProgressBar;
 import javax.swing.Timer;
 
+import basededatos.BDDConnection;
 import modelo.Combate;
 import modelo.LuchadorEnCombate;
 import modelo.Partida;
@@ -187,7 +188,23 @@ public class CombateControlador implements ActionListener, KeyListener {
 		if (e.getSource() == resultadoPanel.getBtnContinuar()) {
 			resultadoPanel.setVisible(false);
 			if (partida.isModoHistoria()) {
-				ventana.cambiarPantalla("RUTA");
+				if (!partida.haTerminado()) {
+					ventana.cambiarPantalla("RUTA");
+				} else {
+					if (partida.getRonda() == 0) {
+						ventana.cambiarPantalla("MENU");
+					} else {
+						if (partida.isHayPremio()) {
+							try {
+								BDDConnection.getInstance().insertarDesbloqueo(ventana.getUsuario().getIdUsuario(), partida.getPremio().getId_Luchador());
+							} catch (Exception e1) {
+								e1.printStackTrace();
+							}
+						}
+						ventana.cambiarPantalla("VICTORIA");
+					}
+				}
+				
 			} else {
 				ventana.cambiarPantalla("MENU");
 			}

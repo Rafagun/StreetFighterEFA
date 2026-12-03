@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import basededatos.BDDConnection;
+
 public class Partida {
 
 	private Usuario usuario;
@@ -99,11 +101,23 @@ public class Partida {
 	public void registrarVictoria() {
 		usuario.setVictorias(usuario.getVictorias() + 1);
 		ronda++;
+		try {
+			BDDConnection.getInstance().actualizarVictorias(usuario);
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 
 	}
 
 	public void registrarDerrota() {
 		usuario.setDerrotas(usuario.getDerrotas() + 1);
+		try {
+			BDDConnection.getInstance().actualizarDerrotas(usuario);
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 		ronda = 0;
 
 	}
