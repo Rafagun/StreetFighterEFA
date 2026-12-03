@@ -33,7 +33,7 @@ public class LoginControlador implements ActionListener {
 
 		if (e.getSource() == this.loginPanel.getBtnEntrar()) {
 
-			String nombre = this.loginPanel.getTxtUsuario().getText();
+			String nombre = this.loginPanel.getTxtUsuario().getText().trim();
 			String contrasenia = new String(this.loginPanel.getPwdContrasena().getPassword());
 
 			if (nombre.isBlank()) {
@@ -65,12 +65,14 @@ public class LoginControlador implements ActionListener {
 			this.user.setDesbloqueados(this.conexion.obtenerDesbloqueados(this.user));
 			this.ventana.setUsuario(user);
 			this.ventana.getMenuPanel().getLblUsuario().setText("JUGADOR: " + this.user.getNombre().toUpperCase());
+			this.loginPanel.limpiar();
 			this.ventana.cambiarPantalla("MENU");
 
 		}
 
 		if (e.getSource() == this.loginPanel.getBtnRegistrarse()) {
-
+			this.loginPanel.limpiar();
+			this.ventana.getRegistroPanel().limpiar();
 			this.ventana.cambiarPantalla("REGISTRO");
 		}
 

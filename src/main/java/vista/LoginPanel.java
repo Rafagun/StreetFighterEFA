@@ -76,6 +76,12 @@ public class LoginPanel extends JPanel {
 		add(fondo);
 
 	}
+	
+	public void limpiar() {
+		txtUsuario.setText("");
+		pwdContrasena.setText("");
+		lblError.setVisible(false);
+	}
 
 	public JTextField getTxtUsuario() {
 		return txtUsuario;

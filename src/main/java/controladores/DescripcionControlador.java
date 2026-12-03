@@ -57,6 +57,8 @@ public class DescripcionControlador implements ActionListener {
 
 				}
 
+			} else {
+				this.descripcionPanel.panelVacio();
 			}
 		}
 
