@@ -101,8 +101,8 @@ public class CombateControlador implements ActionListener {
  
 		combatePanel.getLblKO().setForeground(EstilosVista.AMARILLO);
  
-		combatePanel.getBarVidaJugador().setForeground(EstilosVista.AZUL);
-		combatePanel.getBarVidaCpu().setForeground(EstilosVista.AZUL);
+		combatePanel.getBarVidaJugador().setForeground(EstilosVista.AMARILLO);
+		combatePanel.getBarVidaCpu().setForeground(EstilosVista.AMARILLO);
 		combatePanel.getBarCansancioJugador().setForeground(EstilosVista.BLANCO);
 		combatePanel.getBarCansancioCpu().setForeground(EstilosVista.BLANCO);
  
@@ -160,9 +160,9 @@ public class CombateControlador implements ActionListener {
 			LuchadorEnCombate jugador = combate.getJugador();
 			LuchadorEnCombate cpu = combate.getCpu();
 			boolean vidaJugador = moverBarra(combatePanel.getBarVidaJugador(), combatePanel.getLblVidaJugador(),
-					Math.max(0, jugador.getVida()), EstilosVista.AZUL);
+					Math.max(0, jugador.getVida()), EstilosVista.AMARILLO);
 			boolean vidaCpu = moverBarra(combatePanel.getBarVidaCpu(), combatePanel.getLblVidaCpu(),
-					Math.max(0, cpu.getVida()), EstilosVista.AZUL);
+					Math.max(0, cpu.getVida()), EstilosVista.AMARILLO);
 			boolean cansancioJugador = moverBarra(combatePanel.getBarCansancioJugador(),
 					combatePanel.getLblCansancioJugador(), jugador.getCansancio(), EstilosVista.BLANCO);
 			boolean cansancioCpu = moverBarra(combatePanel.getBarCansancioCpu(), combatePanel.getLblCansancioCpu(),
@@ -328,7 +328,7 @@ public class CombateControlador implements ActionListener {
 		barra.setValue(valor);
 		etiqueta.setText(String.valueOf(valor));
 		if (valor < 30) {
-			barra.setForeground(EstilosVista.ROJO);
+			barra.setForeground(EstilosVista.NARANJA);
 		} else {
 			barra.setForeground(colorNormal);
 		}
