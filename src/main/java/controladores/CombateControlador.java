@@ -32,6 +32,7 @@ public class CombateControlador implements ActionListener {
 	private Combate combate;
 	private Timer timer;
 	private RutaControlador rutaControlador;
+	private MenuControlador menuControlador;
 	public VentanaPrincipal getVentana() {
 		return ventana;
 	}
@@ -267,12 +268,14 @@ public class CombateControlador implements ActionListener {
  
 		if (combate.ganaJugador()) {
 			partida.registrarVictoria();
+			menuControlador.recargarMenu();
 			resultadoPanel.getLblResultado().setText("¡VICTORIA!");
 			resultadoPanel.getLblResultado().setForeground(EstilosVista.AMARILLO);
 			resultadoPanel.getLblSubtitulo()
 					.setText(nombreJugador + " derrota a " + nombreCpu + " en " + combate.getTurno() + " turnos");
 		} else {
 			partida.registrarDerrota();
+			menuControlador.recargarMenu();
 			resultadoPanel.getLblResultado().setText("DERROTA");
 			resultadoPanel.getLblResultado().setForeground(EstilosVista.ROJO_ERROR);
 			resultadoPanel.getLblSubtitulo()
@@ -421,6 +424,16 @@ public class CombateControlador implements ActionListener {
 	public void setVictoriaControlador(VictoriaControlador victoriaControlador) {
 		this.victoriaControlador = victoriaControlador;
 	}
+
+	public MenuControlador getMenuControlador() {
+		return menuControlador;
+	}
+
+	public void setMenuControlador(MenuControlador menuControlador) {
+		this.menuControlador = menuControlador;
+	}
+	
+	
  
  
 }

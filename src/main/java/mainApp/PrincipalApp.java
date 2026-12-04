@@ -35,6 +35,12 @@ public class PrincipalApp {
 			DescripcionControlador descripcionControlador = new DescripcionControlador(frame);
 			AyudaControlador ayudaControlador = new AyudaControlador(frame);
 			VictoriaControlador victoriaControlador = new VictoriaControlador(frame);
+			
+			
+			
+			loginControlador.setMenuControlador(menuControlador);
+			registroControlador.setMenuControlador(menuControlador);
+			combateControlador.setMenuControlador(menuControlador);
 			combateControlador.setRutaControlador(rutaControlador);
 			combateControlador.setVictoriaControlador(victoriaControlador);
 		

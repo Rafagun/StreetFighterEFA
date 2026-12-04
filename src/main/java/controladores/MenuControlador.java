@@ -2,10 +2,11 @@ package controladores;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.List;
+import java.util.ArrayList;
+
+import javax.swing.table.DefaultTableModel;
 
 import basededatos.BDDConnection;
-import modelo.Luchador;
 import modelo.Partida;
 import modelo.Usuario;
 import vista.MenuPanel;
@@ -65,6 +66,32 @@ public class MenuControlador implements ActionListener {
 			this.ventana.cambiarPantalla("LOGIN");
 		}
 
+	}
+	
+	public void recargarTabla () {
+		menuPanel.getRankingRenderer().setNombreUsuario(ventana.getUsuario().getNombre());
+		DefaultTableModel modelRanking = menuPanel.getModeloRanking();
+		modelRanking.setRowCount(0);
+		try {
+			ArrayList<Usuario> usuariosRanking = BDDConnection.getInstance().obtenerUsuariosRanking();
+			for (Usuario usuario: usuariosRanking) {
+				Object [] object = {usuario.getNombre(), usuario.getVictorias(), usuario.getDerrotas()};
+				modelRanking.addRow(object);
+			}
+		
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+	
+	public void recargarMenu() {
+		recargarTabla();
+		recargarUsuarioLabels();
+	}
+	
+	public void recargarUsuarioLabels() {
+		menuPanel.getLblVictorias().setText(String.valueOf(ventana.getUsuario().getVictorias()));
+		menuPanel.getLblDerrotas().setText(String.valueOf(ventana.getUsuario().getDerrotas()));
 	}
 
 }
