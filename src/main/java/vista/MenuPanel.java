@@ -26,6 +26,9 @@ public class MenuPanel extends JPanel {
 	private JLabel lblFondo;
 	private JLabel lblUsuario;
 	private JButton btnCerrarSesion;
+	private JButton btnSonido;
+	private ImageIcon iconoSonido;
+	private ImageIcon iconoSilencio;
 
 	public MenuPanel() {
 		setSize(EstilosVista.ANCHO_VENTANA, EstilosVista.ALTO_VENTANA);
@@ -74,6 +77,14 @@ public class MenuPanel extends JPanel {
 		btnCerrarSesion.setBounds(X_BOTONES, Y_OPCIONES + (altoPequeno + separacion) * 2, ancho, altoPequeno);
 		add(btnCerrarSesion);
 		
+		iconoSonido = new ImageIcon(getClass().getResource("/img/imagenesPaneles/altavoz.png"));
+		iconoSilencio = new ImageIcon(getClass().getResource("/img/imagenesPaneles/altavoz_silencio.png"));
+		btnSonido = new JButton(iconoSonido);
+		btnSonido.setBackground(EstilosVista.MELOCOTON);
+		btnSonido.putClientProperty("FlatLaf.style", EstilosVista.ESTILO_BOTON);
+		btnSonido.setBounds(1410, 690, 50, 50);
+		add(btnSonido);
+		
 		lblFondo = new JLabel();
 		lblFondo.setIcon(new ImageIcon(getClass().getResource("/gif/fondo_ryu_animado.gif")));
 		lblFondo.setHorizontalAlignment(SwingConstants.CENTER);
@@ -90,6 +101,15 @@ public class MenuPanel extends JPanel {
 		boton.putClientProperty("FlatLaf.style", EstilosVista.ESTILO_BOTON);
 		return boton;
 	}
+	
+	public void actualizarIconoSonido (boolean silenciado) {
+		if(silenciado) {
+			btnSonido.setIcon(iconoSilencio);
+		}else {
+			btnSonido.setIcon(iconoSonido);
+		}
+	}
+	
 
 	public JLabel getLblUsuario() {
 		return lblUsuario;
@@ -133,6 +153,14 @@ public class MenuPanel extends JPanel {
 
 	public void setBtnCerrarSesion(JButton btnCerrarSesion) {
 		this.btnCerrarSesion = btnCerrarSesion;
+	}
+
+	public JButton getBtnSonido() {
+		return btnSonido;
+	}
+
+	public void setBtnSonido(JButton btnSonido) {
+		this.btnSonido = btnSonido;
 	}
 
 }

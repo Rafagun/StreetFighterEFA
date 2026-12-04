@@ -8,6 +8,7 @@ import basededatos.BDDConnection;
 import modelo.Luchador;
 import modelo.Partida;
 import modelo.Usuario;
+import sonido.Sonido;
 import vista.MenuPanel;
 import vista.VentanaPrincipal;
 
@@ -17,11 +18,14 @@ public class MenuControlador implements ActionListener {
 	private VentanaPrincipal ventana;
 	private BDDConnection conexion;
 	private SeleccionControlador seleccionControlador;
+	private Sonido sonido;
 
-	public MenuControlador(VentanaPrincipal ventana, SeleccionControlador seleccionControlador) throws Exception {
+	public MenuControlador(VentanaPrincipal ventana, SeleccionControlador seleccionControlador, Sonido sonido) throws Exception {
 		this.conexion = BDDConnection.getInstance();
 		this.ventana = ventana;
 		this.menuPanel = ventana.getMenuPanel();
+		this.sonido= sonido;
+		this.menuPanel.getBtnSonido().addActionListener(this);
 		this.seleccionControlador = seleccionControlador;
 		this.menuPanel.getBtnAyuda().addActionListener(this);
 		this.menuPanel.getBtnEnfrentamiento().addActionListener(this);
@@ -63,6 +67,12 @@ public class MenuControlador implements ActionListener {
 			this.ventana.setPartida(null);
 			this.ventana.getLoginPanel().limpiar();
 			this.ventana.cambiarPantalla("LOGIN");
+		}
+		
+		if(e.getSource()== this.menuPanel.getBtnSonido()) {
+			this.sonido.alternarSilencio();
+			this.menuPanel.actualizarIconoSonido(this.sonido.isSilenciado());
+			this.ventana.getCombatePanel().actualizarIconoSonido(this.sonido.isSilenciado());
 		}
 
 	}
