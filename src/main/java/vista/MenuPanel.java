@@ -8,7 +8,12 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
 import javax.swing.SwingConstants;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.DefaultTableModel;
+import javax.swing.table.JTableHeader;
 
 public class MenuPanel extends JPanel {
 
@@ -29,6 +34,12 @@ public class MenuPanel extends JPanel {
 	private JButton btnSonido;
 	private ImageIcon iconoSonido;
 	private ImageIcon iconoSilencio;
+	private DefaultTableModel modeloRanking;
+	private JTable tablaRanking;
+	private JScrollPane scrollRanking;
+	private RankingRenderer rankingRenderer;
+	private JLabel lblVictorias;
+	private JLabel lblDerrotas;
 
 	public MenuPanel() {
 		setSize(EstilosVista.ANCHO_VENTANA, EstilosVista.ALTO_VENTANA);
@@ -73,9 +84,53 @@ public class MenuPanel extends JPanel {
 		lblUsuario.setBounds(1080, 40, 380, 55);
 		add(lblUsuario);
 
+		lblVictorias = new JLabel("", SwingConstants.CENTER);
+		lblVictorias.setOpaque(true);
+		lblVictorias.setBackground(EstilosVista.NEGRO);
+		lblVictorias.setForeground(EstilosVista.VERDE);
+		lblVictorias.setFont(EstilosVista.FUENTE_TEXTO_NEGRITA);
+		lblVictorias.setBorder(BorderFactory.createLineBorder(EstilosVista.VERDE, 3));
+		lblVictorias.setBounds(1080, 105, 185, 45);
+		add(lblVictorias);
+
+		lblDerrotas = new JLabel("", SwingConstants.CENTER);
+		lblDerrotas.setOpaque(true);
+		lblDerrotas.setBackground(EstilosVista.NEGRO);
+		lblDerrotas.setForeground(EstilosVista.ROJO);
+		lblDerrotas.setFont(EstilosVista.FUENTE_TEXTO_NEGRITA);
+		lblDerrotas.setBorder(BorderFactory.createLineBorder(EstilosVista.ROJO, 3));
+		lblDerrotas.setBounds(1275, 105, 185, 45);
+		add(lblDerrotas);
+
 		btnCerrarSesion = crearBoton("Cerrar sesión", EstilosVista.MELOCOTON, EstilosVista.FUENTE_BOTON_PEQUENO);
 		btnCerrarSesion.setBounds(X_BOTONES, Y_OPCIONES + (altoPequeno + separacion) * 2, ancho, altoPequeno);
 		add(btnCerrarSesion);
+
+		modeloRanking = new DefaultTableModel(new Object[] { "Usuario", "Victorias", "Derrotas" }, 0) {
+
+			private static final long serialVersionUID = 1L;
+
+			@Override
+			public boolean isCellEditable(int fila, int columna) {
+				return false;
+			}
+		};
+
+		tablaRanking = new JTable(modeloRanking);
+		tablaRanking.setFont(EstilosVista.FUENTE_TEXTO);
+		tablaRanking.setRowHeight(21);
+		tablaRanking.setBackground(EstilosVista.NEGRO);
+		tablaRanking.setForeground(EstilosVista.BLANCO);
+		tablaRanking.setGridColor(EstilosVista.AMARILLO);
+		tablaRanking.setShowGrid(true);
+		tablaRanking.setSelectionBackground(EstilosVista.MELOCOTON);
+		tablaRanking.setSelectionForeground(EstilosVista.NEGRO);
+		tablaRanking.setRowSelectionAllowed(false);
+		tablaRanking.setColumnSelectionAllowed(false);
+		tablaRanking.setCellSelectionEnabled(false);
+		tablaRanking.setFocusable(false);
+
+		rankingRenderer = new RankingRenderer();
 		
 		iconoSonido = new ImageIcon(getClass().getResource("/img/imagenesPaneles/altavoz.png"));
 		iconoSilencio = new ImageIcon(getClass().getResource("/img/imagenesPaneles/altavoz_silencio.png"));
@@ -85,6 +140,23 @@ public class MenuPanel extends JPanel {
 		btnSonido.setBounds(1410, 690, 50, 50);
 		add(btnSonido);
 		
+		for (int i = 0; i < tablaRanking.getColumnCount(); i++) {
+			tablaRanking.getColumnModel().getColumn(i).setCellRenderer(rankingRenderer);
+		}
+
+		JTableHeader cabecera = tablaRanking.getTableHeader();
+		cabecera.setFont(EstilosVista.FUENTE_TEXTO_NEGRITA);
+		cabecera.setBackground(EstilosVista.AMARILLO);
+		cabecera.setForeground(EstilosVista.NEGRO);
+		cabecera.setReorderingAllowed(false);
+		cabecera.setResizingAllowed(false);
+
+		scrollRanking = new JScrollPane(tablaRanking);
+		scrollRanking.getViewport().setBackground(EstilosVista.NEGRO);
+		scrollRanking.setBorder(BorderFactory.createLineBorder(EstilosVista.AMARILLO, 3));
+		scrollRanking.setBounds(830, 500, 600, 250);
+		add(scrollRanking);
+
 		lblFondo = new JLabel();
 		lblFondo.setIcon(new ImageIcon(getClass().getResource("/gif/fondo_ryu_animado.gif")));
 		lblFondo.setHorizontalAlignment(SwingConstants.CENTER);
@@ -113,6 +185,14 @@ public class MenuPanel extends JPanel {
 
 	public JLabel getLblUsuario() {
 		return lblUsuario;
+	}
+
+	public DefaultTableModel getModeloRanking() {
+		return modeloRanking;
+	}
+
+	public JTable getTablaRanking() {
+		return tablaRanking;
 	}
 
 	public JButton getBtnHistoria() {
@@ -161,6 +241,24 @@ public class MenuPanel extends JPanel {
 
 	public void setBtnSonido(JButton btnSonido) {
 		this.btnSonido = btnSonido;
+	public void setModeloRanking(DefaultTableModel modeloRanking) {
+		this.modeloRanking = modeloRanking;
+	}
+
+	public RankingRenderer getRankingRenderer() {
+		return rankingRenderer;
+	}
+
+	public void setRankingRenderer(RankingRenderer rankingRenderer) {
+		this.rankingRenderer = rankingRenderer;
+	}
+
+	public JLabel getLblVictorias() {
+		return lblVictorias;
+	}
+
+	public JLabel getLblDerrotas() {
+		return lblDerrotas;
 	}
 
 }

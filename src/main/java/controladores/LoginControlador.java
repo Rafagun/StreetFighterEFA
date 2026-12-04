@@ -16,6 +16,7 @@ public class LoginControlador implements ActionListener {
 	private Usuario user;
 	private LoginPanel loginPanel;
 	private VentanaPrincipal ventana;
+	private MenuControlador menuControlador;
 
 	public LoginControlador(VentanaPrincipal ventana) throws Exception {
 		this.conexion = BDDConnection.getInstance();
@@ -70,6 +71,7 @@ public class LoginControlador implements ActionListener {
 			this.ventana.setUsuario(user);
 			this.ventana.getMenuPanel().getLblUsuario().setText("JUGADOR: " + this.user.getNombre().toUpperCase());
 			this.loginPanel.limpiar();
+			menuControlador.recargarMenu();
 			this.ventana.cambiarPantalla("MENU");
 
 		}
@@ -89,4 +91,14 @@ public class LoginControlador implements ActionListener {
 		}
 
 	}
+
+	public MenuControlador getMenuControlador() {
+		return menuControlador;
+	}
+
+	public void setMenuControlador(MenuControlador menuControlador) {
+		this.menuControlador = menuControlador;
+	}
+	
+	
 }
