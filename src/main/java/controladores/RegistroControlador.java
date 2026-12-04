@@ -23,6 +23,7 @@ public class RegistroControlador implements ActionListener {
 		this.registroPanel.getBtnCrearCuenta().addActionListener(this);
 		this.registroPanel.getBtnVolver().addActionListener(this);
 		this.registroPanel.getPwdRepetirContrasena().addActionListener(this);
+		this.registroPanel.getChkMostrarContrasenia().addActionListener(this);
 
 	}
 
@@ -89,7 +90,20 @@ public class RegistroControlador implements ActionListener {
 				this.ventana.cambiarPantalla("MENU");
 
 			}
+			
+			
 
+
+		}
+		
+		if (e.getSource() == this.registroPanel.getChkMostrarContrasenia()) {
+			if (registroPanel.getChkMostrarContrasenia().isSelected()) {
+				registroPanel.getPwdContrasena().setEchoChar((char) 0);
+				registroPanel.getPwdRepetirContrasena().setEchoChar((char) 0);
+			} else {
+				registroPanel.getPwdContrasena().setEchoChar('•');
+				registroPanel.getPwdRepetirContrasena().setEchoChar('•');
+			}
 		}
 
 	}

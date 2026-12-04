@@ -27,6 +27,7 @@ public class LoginControlador implements ActionListener {
 		this.loginPanel.getBtnRegistrarse().addActionListener(this);
 		this.loginPanel.getTxtUsuario().addActionListener(this);
 		this.loginPanel.getPwdContrasena().addActionListener(this);
+		this.loginPanel.getChkMostrarContrasenia().addActionListener(this);
 
 	}
 
@@ -77,6 +78,14 @@ public class LoginControlador implements ActionListener {
 			this.loginPanel.limpiar();
 			this.ventana.getRegistroPanel().limpiar();
 			this.ventana.cambiarPantalla("REGISTRO");
+		}
+		
+		if (e.getSource() == this.loginPanel.getChkMostrarContrasenia()) {
+			if (loginPanel.getChkMostrarContrasenia().isSelected()) {
+				loginPanel.getPwdContrasena().setEchoChar((char) 0);
+			} else {
+				loginPanel.getPwdContrasena().setEchoChar('•');
+			}
 		}
 
 	}
