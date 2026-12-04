@@ -39,6 +39,7 @@ public class CombatePanel extends JPanel {
 	private JLabel lblCansancioCpu;
 	private JLabel lblFondoJugador;
 	private JLabel lblFondoCpu;
+	private JLabel lblFondo;
 	private JLabel lblAccionJugador;
 	private JLabel lblAccionCpu;
 	private ResultadoPanel resultadoPanel;
@@ -143,13 +144,18 @@ public class CombatePanel extends JPanel {
 		lblFondoCpu.setIcon(new ImageIcon(getClass().getResource("/img/imagenesPaneles/fondo_combate_cpu.jpg")));
 		lblFondoCpu.setBounds(974, 214, 432, 422);
 		add(lblFondoCpu);
+
+		lblFondo = new JLabel();
+		lblFondo.setIcon(new ImageIcon(getClass().getResource("/img/imagenesPaneles/fondo_combate.png")));
+		lblFondo.setBounds(0, 0, EstilosVista.ANCHO_VENTANA, EstilosVista.ALTO_VENTANA);
+		add(lblFondo);
 	}
 
 	private JProgressBar crearBarraVida(int x, int y) {
 		JProgressBar barra = new JProgressBar(0, 100);
-		barra.setForeground(EstilosVista.AZUL);
-		barra.setBackground(EstilosVista.AMARILLO);
-		barra.setBorder(BorderFactory.createLineBorder(EstilosVista.AZUL_OSCURO, 3));
+		barra.setForeground(EstilosVista.AMARILLO);
+		barra.setBackground(EstilosVista.ROJO_OSCURO);
+		barra.setBorder(BorderFactory.createLineBorder(EstilosVista.BLANCO, 3));
 		barra.setBounds(x, y, 600, 40);
 		add(barra);
 		return barra;
