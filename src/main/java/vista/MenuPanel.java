@@ -131,7 +131,7 @@ public class MenuPanel extends JPanel {
 		tablaRanking.setFocusable(false);
 
 		rankingRenderer = new RankingRenderer();
-		
+
 		iconoSonido = new ImageIcon(getClass().getResource("/img/imagenesPaneles/altavoz.png"));
 		iconoSilencio = new ImageIcon(getClass().getResource("/img/imagenesPaneles/altavoz_silencio.png"));
 		btnSonido = new JButton(iconoSonido);
@@ -139,7 +139,7 @@ public class MenuPanel extends JPanel {
 		btnSonido.putClientProperty("FlatLaf.style", EstilosVista.ESTILO_BOTON);
 		btnSonido.setBounds(1410, 690, 50, 50);
 		add(btnSonido);
-		
+
 		for (int i = 0; i < tablaRanking.getColumnCount(); i++) {
 			tablaRanking.getColumnModel().getColumn(i).setCellRenderer(rankingRenderer);
 		}
@@ -173,15 +173,14 @@ public class MenuPanel extends JPanel {
 		boton.putClientProperty("FlatLaf.style", EstilosVista.ESTILO_BOTON);
 		return boton;
 	}
-	
-	public void actualizarIconoSonido (boolean silenciado) {
-		if(silenciado) {
+
+	public void actualizarIconoSonido(boolean silenciado) {
+		if (silenciado) {
 			btnSonido.setIcon(iconoSilencio);
-		}else {
+		} else {
 			btnSonido.setIcon(iconoSonido);
 		}
 	}
-	
 
 	public JLabel getLblUsuario() {
 		return lblUsuario;
@@ -241,6 +240,8 @@ public class MenuPanel extends JPanel {
 
 	public void setBtnSonido(JButton btnSonido) {
 		this.btnSonido = btnSonido;
+	}
+
 	public void setModeloRanking(DefaultTableModel modeloRanking) {
 		this.modeloRanking = modeloRanking;
 	}
