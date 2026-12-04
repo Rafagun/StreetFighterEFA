@@ -16,6 +16,7 @@ import basededatos.BDDConnection;
 import modelo.Combate;
 import modelo.LuchadorEnCombate;
 import modelo.Partida;
+import sonido.Sonido;
 import vista.CombatePanel;
 import vista.ConfirmarSalidaPanel;
 import vista.EstilosVista;
@@ -32,17 +33,18 @@ public class CombateControlador implements ActionListener {
 	private Combate combate;
 	private Timer timer;
 	private RutaControlador rutaControlador;
+	private Sonido sonido;
 	private MenuControlador menuControlador;
 	public VentanaPrincipal getVentana() {
 		return ventana;
 	}
  
-	public CombateControlador(VentanaPrincipal ventana) {
+	public CombateControlador(VentanaPrincipal ventana, Sonido sonido) {
 		this.ventana = ventana;
 		this.combatePanel = ventana.getCombatePanel();
 		this.resultadoPanel = combatePanel.getResultadoPanel();
 		this.confirmarSalidaPanel = combatePanel.getConfirmarSalidaPanel();
- 
+		this.sonido= sonido;
 		this.partida = null;
 		this.combate = null;
 		this.timer = new Timer(20, this);
@@ -58,6 +60,7 @@ public class CombateControlador implements ActionListener {
 		this.resultadoPanel.getBtnContinuar().addActionListener(this);
 		this.confirmarSalidaPanel.getBtnSi().addActionListener(this);
 		this.confirmarSalidaPanel.getBtnNo().addActionListener(this);
+		this.combatePanel.getBtnSonido().addActionListener(this);
  
 		this.combatePanel.registerKeyboardAction(this, "ATACAR", KeyStroke.getKeyStroke(KeyEvent.VK_Q, 0), JComponent.WHEN_IN_FOCUSED_WINDOW);
 		this.combatePanel.registerKeyboardAction(this, "DEFENDER", KeyStroke.getKeyStroke(KeyEvent.VK_W, 0), JComponent.WHEN_IN_FOCUSED_WINDOW);
@@ -68,6 +71,7 @@ public class CombateControlador implements ActionListener {
 		timer.stop();
 		resultadoPanel.setVisible(false);
 		confirmarSalidaPanel.setVisible(false);
+		sonido.reproducirMusica("/sonidos/combate.wav");
 		partida = ventana.getPartida();
 		combate = partida.getCombate();
 		String nombreJugador = combate.getJugador().getLuchador().getNombre();
@@ -182,6 +186,7 @@ public class CombateControlador implements ActionListener {
  
 		if (e.getSource() == resultadoPanel.getBtnContinuar()) {
 			resultadoPanel.setVisible(false);
+			sonido.reproducirMusica("/sonidos/menu.wav");
 			if (partida.isModoHistoria()) {
 				if (!partida.haTerminado()) {
 					rutaControlador.avanzarRuta();
@@ -230,6 +235,7 @@ public class CombateControlador implements ActionListener {
 		if (e.getSource() == confirmarSalidaPanel.getBtnSi()) {
 			confirmarSalidaPanel.setVisible(false);
 			resultadoPanel.setVisible(false);
+			sonido.reproducirMusica("/sonidos/menu.wav");
 			ventana.setPartida(null);
 			ventana.cambiarPantalla("MENU");
 			return;
@@ -258,6 +264,16 @@ public class CombateControlador implements ActionListener {
 			actualizarPanel(accionJugador, accionCpu);
 			return;
 		}
+		
+		if(e.getSource()== combatePanel.getBtnSonido()) {
+			sonido.alternarSilencio();
+			combatePanel.actualizarIconoSonido(sonido.isSilenciado());
+			ventana.getMenuPanel().actualizarIconoSonido(sonido.isSilenciado());
+			combatePanel.requestFocusInWindow();
+			return;
+			
+		}
+		
 	}
  
 	private void mostrarResultado() {

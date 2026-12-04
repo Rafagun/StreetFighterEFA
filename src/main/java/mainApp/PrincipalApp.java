@@ -16,6 +16,7 @@ import controladores.SeleccionControlador;
 import vista.RutaPanel;
 import controladores.VentanaControlador;
 import controladores.VictoriaControlador;
+import sonido.Sonido;
 import vista.VentanaPrincipal;
 
 public class PrincipalApp {
@@ -23,15 +24,20 @@ public class PrincipalApp {
 	public static void main(String[] args) {
 		FlatDarkLaf.setup();
 		try {
+			
+	
+			
 			VentanaPrincipal frame = new VentanaPrincipal();
 			frame.setVisible(true);
+			Sonido sonido = new Sonido ();
+			sonido.reproducirMusica("/sonidos/menu.wav");
 			VentanaControlador ventanaControlador = new VentanaControlador(frame);
 			LoginControlador loginControlador = new LoginControlador(frame);
 			RegistroControlador registroControlador = new RegistroControlador(frame);
-			CombateControlador combateControlador = new CombateControlador(frame);
+			CombateControlador combateControlador = new CombateControlador(frame, sonido);
 			RutaControlador rutaControlador = new RutaControlador(frame, combateControlador);
 			SeleccionControlador seleccionControlador = new SeleccionControlador(frame, combateControlador,rutaControlador);
-			MenuControlador menuControlador = new MenuControlador(frame, seleccionControlador);
+			MenuControlador menuControlador = new MenuControlador(frame, seleccionControlador, sonido);
 			DescripcionControlador descripcionControlador = new DescripcionControlador(frame);
 			AyudaControlador ayudaControlador = new AyudaControlador(frame);
 			VictoriaControlador victoriaControlador = new VictoriaControlador(frame);
