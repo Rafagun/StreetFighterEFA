@@ -11,6 +11,7 @@ import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
+import javax.swing.JCheckBox;
 
 public class RegistroPanel extends JPanel {
 
@@ -26,6 +27,7 @@ public class RegistroPanel extends JPanel {
 	private JButton btnCrearCuenta;
 	private JButton btnVolver;
 	private JLabel fondo;
+	private JCheckBox chkMostrarContrasenia;
 
 	public RegistroPanel() {
 		setLayout(null);
@@ -65,7 +67,7 @@ public class RegistroPanel extends JPanel {
 		add(pwdRepetirContrasena);
 
 		lblError = new JLabel("");
-		lblError.setBounds(550, 585, 400, 35);
+		lblError.setBounds(550, 608, 400, 35);
 		EstilosVista.estilizarError(lblError);
 		add(lblError);
 
@@ -78,15 +80,26 @@ public class RegistroPanel extends JPanel {
 		btnVolver.setBounds(760, 654, 190, 45);
 		EstilosVista.estilizarBoton(btnVolver);
 		add(btnVolver);
+		
+		chkMostrarContrasenia = new JCheckBox("Mostrar contraseña");
+		chkMostrarContrasenia.setBounds(550, 580, 205, 23);
+		chkMostrarContrasenia.setOpaque(false);
+		chkMostrarContrasenia.setForeground(EstilosVista.BLANCO);
+		chkMostrarContrasenia.setFont(EstilosVista.FUENTE_TEXTO);
+		chkMostrarContrasenia.setFocusPainted(false);
+		add(chkMostrarContrasenia);
 
 		lblTitulo = new JLabel(new ImageIcon(getClass().getResource("/img/imagenesPaneles/logo.png")));
 		lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
 		lblTitulo.setBounds(0, 80, EstilosVista.ANCHO_VENTANA, 264);
 		add(lblTitulo);
+		
+	
 
 		fondo = new JLabel(new ImageIcon(getClass().getResource("/gif/general/menu_fondo.gif")));
 		fondo.setBounds(0, 0, EstilosVista.ANCHO_VENTANA, EstilosVista.ALTO_VENTANA);
 		add(fondo);
+
 	}
 	
 	public void limpiar() {
@@ -94,6 +107,7 @@ public class RegistroPanel extends JPanel {
 		pwdContrasena.setText("");
 		pwdRepetirContrasena.setText("");
 		lblError.setVisible(false);
+		chkMostrarContrasenia.setSelected(false);
 	}
 
 	public JTextField getTxtUsuario() {
@@ -142,6 +156,14 @@ public class RegistroPanel extends JPanel {
 
 	public void setBtnVolver(JButton btnVolver) {
 		this.btnVolver = btnVolver;
+	}
+
+	public JCheckBox getChkMostrarContrasenia() {
+		return chkMostrarContrasenia;
+	}
+
+	public void setChkMostrarContrasenia(JCheckBox chkMostrarContrasenia) {
+		this.chkMostrarContrasenia = chkMostrarContrasenia;
 	}
 
 

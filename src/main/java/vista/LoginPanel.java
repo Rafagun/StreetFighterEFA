@@ -11,6 +11,7 @@ import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
+import javax.swing.JCheckBox;
 
 public class LoginPanel extends JPanel {
 
@@ -24,6 +25,7 @@ public class LoginPanel extends JPanel {
 	private JButton btnEntrar;
 	private JButton btnRegistrarse;
 	private JLabel fondo;
+	private JCheckBox chkMostrarContrasenia;
 
 	public LoginPanel() {
 		setLayout(null);
@@ -70,10 +72,20 @@ public class LoginPanel extends JPanel {
 		lblTitulo.setHorizontalAlignment(SwingConstants.CENTER);
 		lblTitulo.setBounds(0, 80, EstilosVista.ANCHO_VENTANA, 264);
 		add(lblTitulo);
+		
+		chkMostrarContrasenia = new JCheckBox("Mostrar contraseña");
+		chkMostrarContrasenia.setBounds(550, 555, 205, 23);
+		chkMostrarContrasenia.setOpaque(false);
+		chkMostrarContrasenia.setForeground(EstilosVista.BLANCO);
+		chkMostrarContrasenia.setFont(EstilosVista.FUENTE_TEXTO);
+		chkMostrarContrasenia.setFocusPainted(false);
+		add(chkMostrarContrasenia);
+
 
 		fondo = new JLabel(new ImageIcon(getClass().getResource("/gif/general/menu_fondo.gif")));
 		fondo.setBounds(0, 0, EstilosVista.ANCHO_VENTANA, EstilosVista.ALTO_VENTANA);
 		add(fondo);
+		
 
 	}
 	
@@ -81,6 +93,7 @@ public class LoginPanel extends JPanel {
 		txtUsuario.setText("");
 		pwdContrasena.setText("");
 		lblError.setVisible(false);
+		chkMostrarContrasenia.setSelected(false);
 	}
 
 	public JTextField getTxtUsuario() {
@@ -102,4 +115,15 @@ public class LoginPanel extends JPanel {
 	public JButton getBtnRegistrarse() {
 		return btnRegistrarse;
 	}
+
+	public JCheckBox getChkMostrarContrasenia() {
+		return chkMostrarContrasenia;
+	}
+
+	public void setChkMostrarContrasenia(JCheckBox chkMostrarContrasenia) {
+		this.chkMostrarContrasenia = chkMostrarContrasenia;
+	}
+	
+	
+	
 }
