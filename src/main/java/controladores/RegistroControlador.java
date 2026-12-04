@@ -13,6 +13,7 @@ public class RegistroControlador implements ActionListener {
 	private Usuario user;
 	private RegistroPanel registroPanel;
 	private VentanaPrincipal ventana;
+	private MenuControlador menuControlador;
 
 	public RegistroControlador(VentanaPrincipal ventana) throws Exception {
 		this.conexion = BDDConnection.getInstance();
@@ -23,6 +24,7 @@ public class RegistroControlador implements ActionListener {
 		this.registroPanel.getBtnCrearCuenta().addActionListener(this);
 		this.registroPanel.getBtnVolver().addActionListener(this);
 		this.registroPanel.getPwdRepetirContrasena().addActionListener(this);
+		this.registroPanel.getChkMostrarContrasenia().addActionListener(this);
 
 	}
 
@@ -86,11 +88,35 @@ public class RegistroControlador implements ActionListener {
 				this.ventana.setUsuario(this.user);
 				this.ventana.getMenuPanel().getLblUsuario().setText("JUGADOR: " + this.user.getNombre().toUpperCase());
 				this.registroPanel.limpiar();
+				menuControlador.recargarMenu();
 				this.ventana.cambiarPantalla("MENU");
 
 			}
+			
+			
 
+
+		}
+		
+		if (e.getSource() == this.registroPanel.getChkMostrarContrasenia()) {
+			if (registroPanel.getChkMostrarContrasenia().isSelected()) {
+				registroPanel.getPwdContrasena().setEchoChar((char) 0);
+				registroPanel.getPwdRepetirContrasena().setEchoChar((char) 0);
+			} else {
+				registroPanel.getPwdContrasena().setEchoChar('•');
+				registroPanel.getPwdRepetirContrasena().setEchoChar('•');
+			}
 		}
 
 	}
+
+	public MenuControlador getMenuControlador() {
+		return menuControlador;
+	}
+
+	public void setMenuControlador(MenuControlador menuControlador) {
+		this.menuControlador = menuControlador;
+	}
+	
+	
 }
