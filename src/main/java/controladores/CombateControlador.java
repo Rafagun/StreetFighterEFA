@@ -101,7 +101,7 @@ public class CombateControlador implements ActionListener {
 		combatePanel.getBarVidaJugador().setValue(100);
 		combatePanel.getBarVidaCpu().setValue(100);
  
-		combatePanel.getLblRonda().setText(String.valueOf(partida.getRonda() + 1));
+		combatePanel.getLblRonda().setText(String.valueOf(combate.getTurno() + 1));
  
 		combatePanel.getLblKO().setForeground(EstilosVista.AMARILLO);
  

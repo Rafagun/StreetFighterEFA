@@ -154,7 +154,7 @@ public class MenuPanel extends JPanel {
 		scrollRanking = new JScrollPane(tablaRanking);
 		scrollRanking.getViewport().setBackground(EstilosVista.NEGRO);
 		scrollRanking.setBorder(BorderFactory.createLineBorder(EstilosVista.AMARILLO, 3));
-		scrollRanking.setBounds(830, 500, 600, 250);
+		scrollRanking.setBounds(810, 500, 580, 250);
 		add(scrollRanking);
 
 		lblFondo = new JLabel();
