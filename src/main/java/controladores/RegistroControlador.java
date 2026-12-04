@@ -13,6 +13,7 @@ public class RegistroControlador implements ActionListener {
 	private Usuario user;
 	private RegistroPanel registroPanel;
 	private VentanaPrincipal ventana;
+	private MenuControlador menuControlador;
 
 	public RegistroControlador(VentanaPrincipal ventana) throws Exception {
 		this.conexion = BDDConnection.getInstance();
@@ -87,6 +88,7 @@ public class RegistroControlador implements ActionListener {
 				this.ventana.setUsuario(this.user);
 				this.ventana.getMenuPanel().getLblUsuario().setText("JUGADOR: " + this.user.getNombre().toUpperCase());
 				this.registroPanel.limpiar();
+				menuControlador.recargarMenu();
 				this.ventana.cambiarPantalla("MENU");
 
 			}
@@ -107,4 +109,14 @@ public class RegistroControlador implements ActionListener {
 		}
 
 	}
+
+	public MenuControlador getMenuControlador() {
+		return menuControlador;
+	}
+
+	public void setMenuControlador(MenuControlador menuControlador) {
+		this.menuControlador = menuControlador;
+	}
+	
+	
 }
